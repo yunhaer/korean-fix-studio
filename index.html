@@ -1,0 +1,2385 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>우리말 톡톡 교정기 — 맞춤법·띄어쓰기·헷갈리는 말 사전 | YUNHAER</title>
+<meta name="description" content="카톡·메일·블로그·계약 안내문을 붙여넣고 한 번에 — 맞춤법과 기초 띄어쓰기를 고치고, 헷갈리는 말은 1줄 비교와 예문으로 확인하는 무료 웹도구. 헷갈리는 말 사전 45쌍 수록, 서버 전송 0바이트, 브라우저에서만 처리.">
+<meta name="keywords" content="맞춤법 검사기,띄어쓰기 검사기,우리말 교정기,헷갈리는 단어,다르다 틀리다,결재 결제,로서 로써,맞히다 맞추다,부치다 붙이다,되 돼,든 던,한국어 교정,무료 맞춤법,브라우저 로컬">
+<meta name="author" content="YUNHAER">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0b1018">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://yunhaer.com/korean-fix-studio/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1018'/%3E%3Cpath d='M14 46h24v6H14z' fill='%2322d3ee'/%3E%3Cpath d='M40 10l10 4-18 30-8 2 2-8z' fill='%23fbbf24'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YUNHAER 우리말 톡톡 교정기">
+<meta property="og:title" content="우리말 톡톡 교정기 — 맞춤법·띄어쓰기·헷갈리는 말 사전">
+<meta property="og:description" content="서버 전송 0바이트. 문장을 붙여넣으면 맞춤법·띄어쓰기를 교정하고, 헷갈리는 말은 45쌍 비교 사전으로 골라요.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://yunhaer.com/korean-fix-studio/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="우리말 톡톡 교정기 — 맞춤법·띄어쓰기·헷갈리는 말 사전">
+<meta name="twitter:description" content="서버 전송 0바이트. 붙여넣고 한 번에 교정하고 헷갈리는 말은 비교해 고르세요.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "우리말 톡톡 교정기",
+  "url": "https://yunhaer.com/korean-fix-studio/",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko",
+  "description": "카톡·메일·블로그·계약 안내문 문장을 서버에 올리지 않고 브라우저에서 교정하는 무료 우리말 교정 도구. 확실한 맞춤법·기초 띄어쓰기 규칙 사전과 헷갈리는 문맥 어휘 비교 사전을 함께 제공한다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "isAccessibleForFree": true,
+  "featureList": [
+    "맞춤법·기초 띄어쓰기 자동 교정 제안",
+    "헷갈리는 문맥 어휘 원터치 선택",
+    "헷갈리는 말 사전 검색(초성·자모·부분 일치)",
+    "교정본 복사·바뀐 목록 복사",
+    "100% 브라우저 로컬 처리"
+  ]
+}
+</script>
+<style>
+  :root{
+    --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", system-ui, sans-serif;
+    --bg:#06080d; --glow1:rgba(34,211,238,.09); --glow2:rgba(251,191,36,.07);
+    --deck:#0d121c; --deck-hi:#151d2c; --panel:#111826; --panel-hi:#182132; --panel-lo:#0c121d;
+    --line:#243049; --line-soft:#1a2337; --line-hi:#33415e;
+    --text:#eaf1fb; --soft:#b6c3d8; --muted:#8090a8;
+    --amber:#fbbf24; --amber-soft:rgba(251,191,36,.13); --amber-line:rgba(251,191,36,.45);
+    --cyan:#22d3ee; --cyan-soft:rgba(34,211,238,.12); --cyan-line:rgba(34,211,238,.45);
+    --emerald:#34d399; --emerald-soft:rgba(52,211,153,.12);
+    --red:#f87171; --red-soft:rgba(248,113,113,.12); --red-line:rgba(248,113,113,.5);
+    --violet:#a78bfa;
+    --btn-bg:#1c2639; --btn-bg-hi:#27344e;
+    --shadow: 0 1px 0 rgba(255,255,255,.05) inset, 0 18px 38px -22px rgba(0,0,0,.9);
+    color-scheme: dark;
+  }
+  html[data-theme="light"]{
+    --bg:#e9edf3; --glow1:rgba(14,116,144,.08); --glow2:rgba(180,83,9,.07);
+    --deck:#f4f6fa; --deck-hi:#ffffff; --panel:#ffffff; --panel-hi:#f3f6fb; --panel-lo:#e8edf5;
+    --line:#c9d3e2; --line-soft:#dce4ef; --line-hi:#aebcd0;
+    --text:#0c1322; --soft:#33415a; --muted:#5d6d86;
+    --amber:#b45309; --amber-soft:rgba(180,83,9,.11); --amber-line:rgba(180,83,9,.5);
+    --cyan:#0e7490; --cyan-soft:rgba(14,116,144,.11); --cyan-line:rgba(14,116,144,.5);
+    --emerald:#047857; --emerald-soft:rgba(4,120,87,.11);
+    --red:#dc2626; --red-soft:rgba(220,38,38,.1); --red-line:rgba(220,38,38,.5);
+    --violet:#6d28d9;
+    --btn-bg:#e6ecf5; --btn-bg-hi:#d8e1ee;
+    --shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 16px 34px -24px rgba(15,23,42,.45);
+    color-scheme: light;
+  }
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0; background:
+      radial-gradient(1100px 480px at 88% -8%, var(--glow1), transparent 62%),
+      radial-gradient(900px 460px at -12% 18%, var(--glow2), transparent 60%),
+      var(--bg);
+    color:var(--text); line-height:1.65;
+    font-family:var(--sans); -webkit-font-smoothing:antialiased;
+    word-break:keep-all; overflow-wrap:anywhere; overflow-x:hidden;
+    padding-bottom:calc(24px + env(safe-area-inset-bottom));
+  }
+  button, input, textarea, select{ font-family:inherit; color:inherit; }
+  button{ cursor:pointer; }
+  [hidden]{ display:none !important; }
+  .sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .skip{ position:absolute; left:-9999px; top:0; z-index:100; background:var(--amber); color:#111; padding:8px 12px; border-radius:0 0 8px 0; font-weight:700; }
+  .skip:focus{ left:0; }
+  .wrap{ max-width:1040px; margin:0 auto; padding:0 16px; }
+
+  /* ── 헤더 ─────────────────────────────────────────────── */
+  .topbar{ position:sticky; top:0; z-index:30; background:color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line-soft); }
+  .bar-in{ display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:60px; }
+  .brand{ display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); min-width:0; }
+  .brand-mark{ flex:0 0 auto; width:34px; height:34px; border-radius:9px; display:grid; place-items:center; background:linear-gradient(140deg,#22d3ee,#2563eb); color:#04111c; font-weight:900; font-size:13px; letter-spacing:.02em; }
+  .brand-txt{ display:flex; flex-direction:column; line-height:1.2; min-width:0; }
+  .brand-txt strong{ font-size:14.5px; letter-spacing:.02em; white-space:nowrap; }
+  .brand-txt small{ font-size:11.5px; color:var(--muted); white-space:nowrap; }
+  .bar-nav{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:flex-end; }
+  .ghost-btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:5px;
+    min-height:40px; padding:7px 11px; border-radius:9px; border:1px solid var(--line);
+    background:var(--btn-bg); color:var(--soft); text-decoration:none; font-size:13px; font-weight:600; white-space:nowrap;
+  }
+  .ghost-btn:hover{ background:var(--btn-bg-hi); color:var(--text); }
+  .ghost-btn:active{ transform:scale(.97); }
+  .ghost-btn .lbl{ display:inline; }
+  .ghost-btn:focus-visible, .tab:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible{ outline:3px solid var(--cyan-line); outline-offset:2px; }
+
+  /* ── 히어로 ───────────────────────────────────────────── */
+  .hero{ padding:26px 0 8px; }
+  .hero h1{ margin:0 0 8px; font-size:clamp(26px, 5vw, 40px); line-height:1.22; letter-spacing:-.02em; font-weight:800; }
+  .hero h1 .hl{ color:var(--amber); }
+  .hero p{ margin:0; color:var(--soft); font-size:15px; max-width:760px; }
+  .hero .point{ color:var(--cyan); font-weight:700; }
+
+  /* ── 탭 ───────────────────────────────────────────────── */
+  .tabs{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:18px 0 12px; padding:5px; border:1px solid var(--line); border-radius:14px; background:var(--deck); }
+  .tab{
+    min-height:48px; padding:8px 10px; border-radius:10px; border:1px solid transparent; background:transparent;
+    color:var(--soft); font-size:16px; font-weight:700; letter-spacing:-.01em; transition:background .15s, color .15s, border-color .15s;
+  }
+  .tab.active{ background:var(--panel-hi); color:var(--text); border-color:var(--line-hi); box-shadow:0 8px 18px -14px rgba(0,0,0,.8); }
+  .tab.active[aria-selected="true"]{ color:var(--amber); }
+
+  /* ── 패널 시트 ────────────────────────────────────────── */
+  .sheet{ background:var(--deck); border:1px solid var(--line); border-radius:16px; padding:14px; box-shadow:var(--shadow); }
+  .samples{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:10px; }
+  .samples-label{ font-size:13px; font-weight:700; color:var(--soft); margin-right:2px; }
+  .chip{
+    min-height:42px; padding:7px 13px; border-radius:999px; border:1px solid var(--line);
+    background:var(--panel); color:var(--soft); font-size:13.5px; font-weight:600;
+  }
+  .chip:hover{ border-color:var(--line-hi); color:var(--text); }
+  .chip:active{ transform:scale(.97); }
+  .chip[aria-pressed="true"]{ background:var(--amber-soft); border-color:var(--amber-line); color:var(--amber); }
+  .manuscript{
+    display:block; width:100%; min-height:190px; resize:vertical; margin:0;
+    border:1px solid var(--line); border-radius:12px; padding:13px 14px;
+    background:var(--panel-lo); color:var(--text); font-size:16.5px; line-height:1.8;
+    caret-color:var(--cyan);
+  }
+  .manuscript::placeholder{ color:var(--muted); }
+  .manuscript.stale{ border-color:var(--amber-line); }
+  .input-foot{ display:flex; justify-content:space-between; gap:10px; margin-top:8px; color:var(--muted); font-size:12.5px; }
+  .input-foot .count{ font-variant-numeric:tabular-nums; }
+  .actions{ display:grid; grid-template-columns:1.25fr 1fr; gap:10px; margin-top:12px; }
+  .primary, .stamp-btn, .ghost, .mini-btn, .ctx-opt, .dict-demo{ min-height:48px; border-radius:11px; font-weight:700; font-size:15px; transition:transform .08s, background .15s, border-color .15s; }
+  .primary{ border:1px solid var(--amber); background:var(--amber); color:#1a1204; font-size:17px; }
+  .primary:hover{ filter:brightness(1.06); }
+  .primary:active{ transform:scale(.98); }
+  .stamp-btn{ border:1px solid var(--cyan-line); background:var(--cyan-soft); color:var(--cyan); }
+  .stamp-btn:hover{ background:var(--cyan-line); color:var(--bg); }
+  .stamp-btn:active{ transform:scale(.98); }
+  .ghost{ border:1px solid var(--line); background:var(--btn-bg); color:var(--soft); font-size:14px; padding:8px 12px; }
+  .ghost:hover{ background:var(--btn-bg-hi); color:var(--text); }
+  .ghost:active{ transform:scale(.98); }
+  .ghost.danger{ color:var(--red); border-color:var(--red-line); }
+
+  .legend{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:10px 2px 0; font-size:13px; color:var(--muted); }
+  .mk{ border-radius:4px; padding:0 2px; }
+  .mk.spell{ background:var(--red-soft); color:var(--red); box-shadow:inset 0 -2px 0 var(--red); font-weight:600; }
+  .mk.space{ background:var(--cyan-soft); color:var(--cyan); box-shadow:inset 0 -2px 0 var(--cyan); font-weight:600; }
+  .mk.ctx{ background:var(--amber-soft); color:var(--amber); box-shadow:inset 0 -2px 0 var(--amber-line); font-weight:600; }
+  .mk.ctx.on{ box-shadow:inset 0 -2px 0 var(--emerald); }
+  .mk.off{ background:transparent; color:var(--muted); box-shadow:none; text-decoration:line-through; font-weight:400; }
+
+  .badges{ display:flex; flex-wrap:wrap; gap:8px; margin:16px 2px 10px; }
+  .badge{
+    display:inline-flex; align-items:center; min-height:34px; padding:4px 12px; border-radius:999px;
+    border:1px solid var(--line); background:var(--panel); color:var(--soft); font-size:13px; font-weight:700; font-variant-numeric:tabular-nums;
+  }
+  .badge.check{ border-color:var(--amber-line); color:var(--amber); background:var(--amber-soft); }
+  .badge.check.zero{ border-color:var(--line); color:var(--muted); background:var(--panel); }
+  .badge.len{ font-weight:500; color:var(--muted); }
+  .result-grid{ display:grid; grid-template-columns:1fr; gap:12px; }
+  .view .sheet-title{ margin:0 0 8px; font-size:14px; font-weight:700; color:var(--soft); }
+  .corrected{ border-color:var(--cyan-line); }
+  .corrected .sheet-title{ color:var(--cyan); }
+  .paper-text{
+    white-space:pre-wrap; font-size:16px; line-height:1.95; color:var(--text);
+    border:1px solid var(--line-soft); border-radius:10px; padding:12px 14px; background:var(--panel-lo); min-height:72px;
+  }
+  .result-actions{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .result-actions .ghost{ flex:1 1 140px; }
+  .block{ margin-top:20px; }
+  .block-title{ margin:0 0 8px; font-size:18px; font-weight:800; }
+  .block-title small{ display:block; font-size:12.5px; font-weight:500; color:var(--muted); margin-top:2px; }
+  .empty-line{ margin:0; padding:12px 14px; border:1px dashed var(--line); border-radius:10px; color:var(--muted); font-size:14px; background:var(--panel-lo); }
+
+  .change-item{ display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:8px 10px; padding:10px 12px; margin-bottom:8px; border:1px solid var(--line-soft); border-radius:12px; background:var(--panel); }
+  .change-item.off{ background:var(--panel-lo); opacity:.85; }
+  .change-item.off .change-pair .from{ text-decoration:none; color:var(--soft); }
+  .change-item.off .change-pair .to{ text-decoration:line-through; color:var(--muted); }
+  .chip-type{ font-size:12px; font-weight:700; padding:3px 8px; border-radius:999px; white-space:nowrap; }
+  .chip-type.spell{ background:var(--red-soft); color:var(--red); }
+  .chip-type.space{ background:var(--cyan-soft); color:var(--cyan); }
+  .change-pair{ font-size:15px; line-height:1.5; min-width:0; }
+  .change-pair .from{ color:var(--red); text-decoration:line-through; }
+  .change-pair .arrow{ color:var(--muted); margin:0 5px; }
+  .change-pair .to{ color:var(--text); font-weight:700; }
+  .change-tip{ grid-column:1 / -1; font-size:12.5px; color:var(--muted); }
+  .mini-btn{ min-height:42px; padding:6px 12px; border:1px solid var(--line); background:var(--btn-bg); color:var(--soft); font-size:13.5px; }
+  .mini-btn:hover{ background:var(--btn-bg-hi); color:var(--text); }
+
+  .ctx-card{ margin-bottom:10px; padding:12px 14px; border-radius:13px; border:1px solid var(--amber-line); background:var(--panel); }
+  .ctx-card.resolved{ border-color:var(--line); }
+  .ctx-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+  .ctx-title{ font-size:17px; font-weight:800; }
+  .ctx-state{ font-size:12px; font-weight:700; color:var(--amber); background:var(--amber-soft); padding:3px 9px; border-radius:999px; }
+  .ctx-card.resolved .ctx-state{ color:var(--emerald); background:var(--emerald-soft); }
+  .ctx-hint{ margin:8px 0 4px; font-size:14.5px; color:var(--soft); }
+  .ctx-found{ margin:0 0 10px; font-size:13px; color:var(--muted); }
+  .ctx-btns{ display:flex; flex-wrap:wrap; gap:8px; }
+  .ctx-opt{ flex:1 1 110px; padding:8px 10px; border:1px solid var(--line); background:var(--btn-bg); color:var(--soft); font-size:14.5px; }
+  .ctx-opt:hover{ background:var(--btn-bg-hi); color:var(--text); }
+  .ctx-opt[aria-pressed="true"]{ border-color:var(--amber); background:var(--amber-soft); color:var(--amber); }
+  .ctx-opt.keep{ flex:0 1 84px; color:var(--muted); }
+  .ctx-opt.keep[aria-pressed="true"]{ border-color:var(--line-hi); background:var(--panel-lo); color:var(--soft); }
+
+  .limit-box{ margin:20px 0 4px; padding:14px; border:1px solid var(--amber-line); border-radius:13px; background:var(--amber-soft); }
+  .limit-box .block-title{ color:var(--amber); }
+  .limit-box p{ margin:0 0 8px; font-size:13.5px; color:var(--soft); }
+  .limit-box .fine{ margin:0; font-size:12px; color:var(--muted); }
+  .limit-box strong{ color:var(--text); }
+
+  /* ── 헷갈림 사전 ──────────────────────────────────────── */
+  .dict-search-box{ position:sticky; top:66px; z-index:10; margin-bottom:12px; }
+  .search{ display:block; width:100%; min-height:50px; padding:10px 14px; border:1px solid var(--line); border-radius:11px; background:var(--panel-lo); font-size:16px; color:var(--text); }
+  .search::placeholder{ color:var(--muted); }
+  .chips{ display:flex; flex-wrap:wrap; gap:7px; margin-top:10px; }
+  .chips .chip{ min-height:42px; font-size:13px; padding:6px 12px; }
+  .dict-count{ margin:8px 2px 0; font-size:12.5px; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .dict-card{ padding:14px; margin-bottom:12px; border:1px solid var(--line); border-radius:14px; background:var(--deck); box-shadow:var(--shadow); }
+  .dict-key{ margin:0 0 10px; font-size:20px; font-weight:800; letter-spacing:-.01em; }
+  .cmp-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .cmp-grid.three{ grid-template-columns:1fr; }
+  .cmp-box{ border:1px solid var(--line-soft); border-radius:11px; padding:11px 12px; background:var(--panel); min-width:0; }
+  .cmp-box:first-child{ border-top:3px solid var(--cyan-line); }
+  .cmp-box:nth-child(2){ border-top:3px solid var(--amber-line); }
+  .cmp-box:nth-child(3){ border-top:3px solid var(--line-hi); }
+  .cmp-word{ font-size:18px; font-weight:800; margin-bottom:4px; }
+  .cmp-use{ margin:0 0 6px; font-size:13.5px; color:var(--soft); line-height:1.5; }
+  .cmp-ex{ margin:0; padding-left:16px; font-size:13px; color:var(--muted); }
+  .cmp-ex li{ margin-bottom:2px; }
+  .dict-tip{ margin:11px 0; padding:9px 11px; border-radius:9px; background:var(--amber-soft); font-size:13.5px; color:var(--soft); }
+  .dict-tip strong{ color:var(--amber); margin-right:4px; }
+  .dict-demo{ width:100%; border:1px solid var(--cyan-line); background:var(--cyan-soft); color:var(--cyan); font-size:14.5px; }
+  .dict-demo:hover{ background:var(--cyan-line); color:var(--bg); }
+  .dict-demo:active{ transform:scale(.98); }
+
+  /* ── FAQ · 면책 · 바닥글 ─────────────────────────────── */
+  .faq{ margin-top:26px; }
+  .faq h2, .tool-disclaimer h2{ margin:0 0 10px; font-size:19px; font-weight:800; }
+  .faq details{ border:1px solid var(--line-soft); border-radius:12px; background:var(--deck); padding:10px 14px; margin-bottom:8px; }
+  .faq summary{ cursor:pointer; font-weight:700; font-size:14.5px; min-height:32px; display:flex; align-items:center; }
+  .faq details p{ margin:8px 0 2px; font-size:13.5px; color:var(--soft); }
+  .tool-disclaimer{ margin-top:22px; padding:16px; border:1px solid var(--line); border-radius:14px; background:var(--deck); }
+  .tool-disclaimer p{ margin:0 0 8px; font-size:13px; color:var(--soft); }
+  .tool-disclaimer .tool-disclaimer-note{ margin:0; font-size:12px; color:var(--muted); }
+  .tool-disclaimer a{ color:var(--cyan); }
+  .site-footer{ margin-top:24px; border-top:1px solid var(--line-soft); padding:16px 0 6px; color:var(--muted); font-size:12.5px; }
+  .site-footer .disclaimer{ margin:0 0 8px; }
+  .site-footer .meta{ display:flex; flex-direction:column; gap:6px; font-size:12px; }
+  .site-footer a{ color:var(--cyan); text-decoration:none; }
+  .site-footer a:hover{ text-decoration:underline; }
+  .policy-nav .sep{ margin:0 5px; color:var(--line-hi); }
+  .mailnote{ color:var(--muted); }
+
+  #toast{
+    position:fixed; left:50%; bottom:calc(20px + env(safe-area-inset-bottom)); z-index:60;
+    max-width:min(92vw, 440px); padding:11px 16px; border-radius:12px;
+    background:var(--text); color:var(--bg); font-size:14px; font-weight:700; text-align:center;
+    box-shadow:0 12px 28px -14px rgba(0,0,0,.6);
+    opacity:0; transform:translate(-50%, 16px); pointer-events:none; transition:opacity .18s, transform .18s;
+  }
+  #toast.show{ opacity:1; transform:translate(-50%, 0); }
+
+  @media (max-width:560px){
+    .bar-txt-wide{ display:none; }
+    .brand-txt small{ display:none; }
+    .ghost-btn{ padding:7px 9px; font-size:12.5px; }
+    .ghost-btn .lbl{ display:none; }
+    #themeToggle .lbl{ display:none; }
+  }
+  @media (min-width:760px){
+    .wrap{ padding:0 24px; }
+    .sheet{ padding:18px; }
+    .result-grid{ grid-template-columns:1fr 1fr; }
+    .cmp-grid.three{ grid-template-columns:1fr 1fr 1fr; }
+    .manuscript{ min-height:220px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; animation:none !important; scroll-behavior:auto !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="topbar">
+  <div class="wrap bar-in">
+    <a class="brand" href="/" aria-label="YUNHAER 도구 모음으로 이동">
+      <span class="brand-mark" aria-hidden="true">YH</span>
+      <span class="brand-txt"><strong>YUNHAER</strong><small>우리말 톡톡 교정기</small></span>
+    </a>
+    <nav class="bar-nav" aria-label="이동 및 설정">
+      <a class="ghost-btn" href="/" aria-label="YUNHAER 도구 모음"><span aria-hidden="true">←</span><span class="lbl"> YUNHAER 도구 모음</span></a>
+      <a class="ghost-btn" href="/blog/">블로그</a>
+      <button class="ghost-btn" id="themeToggle" type="button" aria-label="라이트·다크 모드 전환" title="라이트·다크 모드 전환">
+        <span id="themeIcon" aria-hidden="true">☀︎</span><span class="lbl" id="themeLabel">라이트 모드</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero">
+    <h1>우리말 <span class="hl">톡톡 교정기</span></h1>
+    <p>카톡·메일·블로그·계약 안내문을 붙여넣고 <strong>「교정하기」</strong> 한 번이면 확실한 맞춤법·기초 띄어쓰기를 고쳐 드립니다. 헷갈리는 말은 <strong>「헷갈림 사전」</strong>에서 두 단어를 나란히 비교하고 골라요. <span class="point">서버 전송 0바이트 · 이 브라우저에서만 처리.</span></p>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="화면 전환">
+    <button id="tabFix" class="tab active" type="button" role="tab" aria-selected="true" aria-controls="panelFix">문장 교정</button>
+    <button id="tabDict" class="tab" type="button" role="tab" aria-selected="false" aria-controls="panelDict">헷갈림 사전</button>
+  </nav>
+
+  <section id="panelFix" role="tabpanel" aria-labelledby="tabFix">
+    <div class="sheet">
+      <div class="samples" role="group" aria-label="예시 문장">
+        <span class="samples-label">예시 문장</span>
+        <button type="button" class="chip" data-sample="mail" aria-pressed="false">업무 메일</button>
+        <button type="button" class="chip" data-sample="chat" aria-pressed="false">카톡·일상</button>
+        <button type="button" class="chip" data-sample="contract" aria-pressed="false">계약·안내문</button>
+      </div>
+      <label class="sr-only" for="inputText">교정할 문장</label>
+      <textarea id="inputText" class="manuscript" rows="7" maxlength="20000" spellcheck="false" placeholder="카톡·메일·블로그·메모 문장을 붙여넣고 「교정하기」를 눌러 보세요. 입력한 문장은 서버로 전송되지 않습니다."></textarea>
+      <div class="input-foot">
+        <span id="charCount" class="count">글자 0자 · 공백 제외 0자</span>
+        <span>최대 20,000자 · 업로드 0바이트</span>
+      </div>
+      <div class="actions">
+        <button id="btnFix" class="primary" type="button">교정하기</button>
+        <button id="btnCopy" class="stamp-btn" type="button">교정본 복사</button>
+      </div>
+    </div>
+
+    <p class="legend"><span class="mk spell">맞춤법</span> <span class="mk space">띄어쓰기</span> <span class="mk ctx">문맥 확인</span> — 노란 문맥 표시는 자동으로 바꾸지 않고, 아래 카드에서 직접 골라요.</p>
+
+    <section id="resultArea" hidden>
+      <div class="badges" id="statBadges" hidden>
+        <span class="badge" id="badgeFix"></span>
+        <span class="badge check" id="badgeCheck"></span>
+        <span class="badge len" id="badgeLen"></span>
+      </div>
+
+      <div class="result-grid">
+        <div class="sheet view">
+          <h2 class="sheet-title">원문</h2>
+          <div id="viewOrig" class="paper-text"></div>
+        </div>
+        <div class="sheet view corrected">
+          <h2 class="sheet-title">교정본</h2>
+          <div id="viewCur" class="paper-text"></div>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button id="btnKeepOrig" class="ghost" type="button">원본 유지</button>
+        <button id="btnApplyAll" class="ghost" type="button">확정 교정 모두 적용</button>
+        <button id="btnCopyList" class="ghost" type="button">바뀐 목록 복사</button>
+        <button id="btnReset" class="ghost danger" type="button">초기화</button>
+      </div>
+
+      <section class="block">
+        <h2 class="block-title">바뀐 목록 <small>항목별로 되돌리거나 다시 적용할 수 있어요</small></h2>
+        <div id="changeList" class="change-list"></div>
+      </section>
+
+      <section class="block">
+        <h2 class="block-title">문맥 확인 카드 <small>확실하지 않으면 자동으로 바꾸지 않아요</small></h2>
+        <p id="ctxEmpty" class="empty-line">헷갈리는 문맥 어휘가 없었습니다.</p>
+        <div id="ctxCards" class="ctx-cards"></div>
+      </section>
+
+      <section class="limit-box" aria-label="한계 안내">
+        <h2 class="block-title">꼭 읽어 주세요</h2>
+        <p><strong>오프라인 규칙 사전 기반</strong>이라 문맥을 읽어야 하는 어려운 띄어쓰기·복잡한 비문은 100% 잡지 못합니다. 중요한 공식 문서는 국립국어원·전문 교열을 함께 확인하세요.</p>
+        <p class="fine">입력한 문장은 서버로 전송·저장되지 않습니다(업로드 0바이트). 규칙은 국립국어원 한글 맞춤법·표준국어대사전을 참고해 비전문가가 만들었습니다. · 기준일 2026-12-22</p>
+      </section>
+    </section>
+  </section>
+
+  <section id="panelDict" role="tabpanel" aria-labelledby="tabDict" hidden>
+    <div class="sheet dict-search-box">
+      <label class="sr-only" for="dictSearch">헷갈리는 단어 검색</label>
+      <input id="dictSearch" class="search" type="search" autocomplete="off" placeholder="헷갈리는 단어 검색 (예: 다르다, 결재, 되, ㄷㄹㄷ) — 초성·자모·부분 일치">
+      <div id="dictChips" class="chips" role="group" aria-label="인기 검색어">
+        <button type="button" class="chip" data-q="다르다" aria-pressed="false">다르다·틀리다</button>
+        <button type="button" class="chip" data-q="결재" aria-pressed="false">결재·결제</button>
+        <button type="button" class="chip" data-q="가르치다" aria-pressed="false">가르치다·가리키다</button>
+        <button type="button" class="chip" data-q="로서" aria-pressed="false">로서·로써</button>
+        <button type="button" class="chip" data-q="맞히다" aria-pressed="false">맞히다·맞추다</button>
+        <button type="button" class="chip" data-q="부치다" aria-pressed="false">부치다·붙이다</button>
+        <button type="button" class="chip" data-q="돼" aria-pressed="false">되·돼</button>
+        <button type="button" class="chip" data-q="던" aria-pressed="false">든·던</button>
+      </div>
+      <p id="dictCount" class="dict-count"></p>
+    </div>
+    <div id="dictList" class="dict-list"></div>
+    <p id="dictEmpty" class="empty-line" hidden>검색 결과가 없습니다. 단어의 일부나 초성(예: ㄷㄹㄷ)으로 다시 찾아보세요.</p>
+  </section>
+
+  <section class="faq" aria-label="자주 묻는 질문">
+    <h2>자주 묻는 질문</h2>
+    <details>
+      <summary>문장이 서버로 전송되나요?</summary>
+      <p>아니요. 교정·검색·복사가 모두 이 브라우저 안에서만 이뤄지고, 입력한 문장은 어디에도 전송·저장되지 않습니다. 웹 도구가 저장하는 것은 라이트/다크 테마 설정 하나뿐입니다.</p>
+    </details>
+    <details>
+      <summary>어떤 맞춤법·띄어쓰기를 고쳐 주나요?</summary>
+      <p>오프라인 규칙 사전에 자주 틀리는 맞춤법과 의존명사·단위명사 중심의 기초 띄어쓰기 규칙을 담았습니다. 문맥을 읽어야 하는 어려운 띄어쓰기와 복잡한 비문은 잡지 못할 수 있어요.</p>
+    </details>
+    <details>
+      <summary>문맥 확인 카드는 왜 자동으로 바꾸지 않나요?</summary>
+      <p>「다르다/틀리다」, 「결재/결제」처럼 문맥에 따라 답이 갈리는 말은 잘못 바꾸면 더 큰 오류가 됩니다. 그래서 노란색으로 표시만 하고, 1줄 구분과 예문을 보여 드린 뒤 버튼으로 직접 고르게 합니다.</p>
+    </details>
+    <details>
+      <summary>헷갈림 사전은 어떻게 찾나요?</summary>
+      <p>「다르다」, 「결재」처럼 단어 일부만 넣어도 되고, 초성(ㄷㄹㄷ)이나 자모(ㄷㅏㄹ)로도 찾을 수 있습니다. 카드의 「교정기에 예문 넣어 보기」를 누르면 해당 예문이 문장 교정 탭으로 들어갑니다.</p>
+    </details>
+    <details>
+      <summary>모바일에서도 쓸 수 있나요?</summary>
+      <p>네. 스마트폰 브라우저에서 입력·교정·복사·사전 검색이 모두 동작합니다. 복사 버튼이 막히는 브라우저에서는 교정본을 길게 눌러 직접 복사해 주세요.</p>
+    </details>
+  </section>
+
+  <section class="tool-disclaimer" id="tool-disclaimer" aria-label="면책 안내 및 공식 출처">
+    <h2>면책 안내 · 공식 출처</h2>
+    <p><strong>이 도구는 비전문가가 제작한 오프라인 규칙 사전 기반의 참고용 우리말 교정 도구입니다.</strong> 확실한 맞춤법·기초 띄어쓰기만 규칙으로 담았고, 문맥을 읽어야 하는 어려운 띄어쓰기·복잡한 비문은 100% 잡지 못합니다. 교정 결과의 정확성·완전성을 보장하지 않으므로 <strong>중요한 공식 문서·계약서·안내문은 반드시 국립국어원·전문 교열과 함께 확인</strong>하시고, 결과의 최종 확인과 사용에 대한 책임은 <strong>이용자 본인</strong>에게 있습니다.</p>
+    <p>규칙 참고: 국립국어원 한글 맞춤법·표준국어대사전 · 기준일 2026-12-22</p>
+    <p class="tool-disclaimer-note">입력한 문장은 서버로 전송되지 않으며(업로드 0바이트), 모든 교정과 검색은 이 브라우저 안에서만 이뤄집니다. 테마(다크/라이트) 설정만 이 브라우저의 localStorage에 저장됩니다. · <strong>2026-12-22 기준</strong></p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclaimer">
+      <strong>면책 안내</strong> — 이 도구는 브라우저 로컬 처리 기반의 비전문가 제작 참고용 우리말 교정 도구입니다. 오프라인 규칙 사전 기반이라 어려운 띄어쓰기·복잡한 비문은 잡지 못할 수 있으며, 결과의 정확성·완전성을 보장하지 않습니다. 중요한 문서의 최종 확인과 사용에 대한 책임은 이용자 본인에게 있습니다. 규칙은 국립국어원 한글 맞춤법·표준국어대사전을 참고했습니다. · 기준일 2026-12-22
+    </p>
+    <div class="meta">
+      <span>© 2026 우리말 톡톡 교정기 · 문의 <a href="mailto:contact@yunhaer.com">contact@yunhaer.com</a> <span class="mailnote">(수신 전용 — 회신은 정상 운영 시에만 이뤄질 수 있습니다)</span></span>
+      <nav class="policy-nav" aria-label="무료 웹도구 모음 및 정책 안내">
+        <a href="https://yunhaer.com/" rel="noopener">무료 웹도구 모음</a><span class="sep">·</span>
+        <a href="https://yunhaer.com/terms.html" rel="noopener">이용약관</a><span class="sep">·</span>
+        <a href="https://yunhaer.com/privacy.html" rel="noopener">개인정보처리방침</a><span class="sep">·</span>
+        <a href="https://yunhaer.com/disclaimer.html" rel="noopener">면책·법적 고지</a><span class="sep">·</span>
+        <a href="https://yunhaer.com/contact.html" rel="noopener">문의</a>
+      </nav>
+      <span>문장은 기기 안에서만 처리됩니다 · 업로드 0바이트 · API 키 불필요 · <span class="base-date">기준일 2026-12-22</span></span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>window.KF_CONFIG = { mode: 'web' };</script>
+<script>
+/* =====================================================================
+   우리말 톡톡 교정기 — 공용 교정 엔진 (korean-fix-studio)
+   100% 브라우저 로컬 · 오프라인 규칙 사전 + 정규식 · 서버 전송 0바이트
+   ---------------------------------------------------------------------
+   규칙 3계층
+     1) SPELL  : 확실한 오탈자·맞춤법 (빨강) — 자동 교정 제안
+     2) SPACE  : 확실한 기초 띄어쓰기 (파랑) — 자동 교정 제안
+     3) CTX    : 헷갈리는 문맥 어휘 (노랑) — 자동 치환 금지, 원터치 선택
+   모든 규칙은 국립국어원 《한글 맞춤법》·《표준국어대사전》 기준의
+   확실한 것만 수록했으며, 과교정을 막기 위해 문맥 규칙은 자동 치환하지 않는다.
+   ===================================================================== */
+(function (root) {
+  'use strict';
+
+  /* ── 1) 맞춤법 · 오탈자 (문자열 규칙 [틀린말, 바른말, 팁?]) ───────── */
+  var SPELL_RAW = [
+    /* 매일 틀리는 기본 낱말 */
+    ['헤깔리', '헷갈리', '「헷갈리다」가 표준어입니다.'],
+    ['헤깔려', '헷갈려', '「헷갈리다」가 표준어입니다.'],
+    ['헤갈리', '헷갈리', '「헷갈리다」가 표준어입니다.'],
+    ['헤갈려', '헷갈려', '「헷갈리다」가 표준어입니다.'],
+    ['몇일', '며칠', '날짜는 언제나 「며칠」입니다.'],
+    ['몇칠', '며칠', '날짜는 언제나 「며칠」입니다.'],
+    ['어의없', '어이없', '「어이없다」가 표준어입니다.'],
+    ['역활', '역할', '한자어 「역할(役割)」입니다.'],
+    ['금새', '금세', '「금시에」가 줄어든 말이라 「금세」입니다.'],
+    ['설레임', '설렘', '「설레다」의 명사형은 「설렘」입니다.'],
+    ['설레이', '설레', '「설레다」가 표준어입니다.'],
+    ['바램', '바람', '소망의 뜻이면 「바람」입니다. (「색 바램」처럼 바래다는 예외)'],
+    ['오랫만', '오랜만', '「오래간만」의 준말이라 「오랜만」입니다.'],
+    ['오랜동안', '오랫동안', '「오랫동안」이 표준어입니다.'],
+    ['왠만', '웬만', '「웬만하다」가 표준어입니다.'],
+    ['웬지', '왠지', '「왜인지」가 줄어든 말이라 「왠지」입니다.'],
+    ['왠일', '웬일', '「어찌 된 일」이라는 뜻은 「웬일」입니다.'],
+    ['왠걸', '웬걸', '「웬걸」이 표준어입니다.'],
+    ['일일히', '일일이', '「일일이」가 표준어입니다.'],
+    ['틈틈히', '틈틈이', '「틈틈이」가 표준어입니다.'],
+    ['깨끗히', '깨끗이', '「깨끗이」가 표준어입니다.'],
+    ['번번히', '번번이', '「번번이」가 표준어입니다.'],
+    ['곰곰히', '곰곰이', '「곰곰이」가 표준어입니다.'],
+    ['나날히', '나날이', '「나날이」가 표준어입니다.'],
+    ['높히', '높이', '「높이」가 표준어입니다.'],
+    ['깊히', '깊이', '「깊이」가 표준어입니다.'],
+    ['많히', '많이', '「많이」가 표준어입니다.'],
+    ['구지', '굳이', '「굳이」가 표준어입니다.'],
+    ['희안', '희한', '한자 「희(稀)」에서 온 「희한하다」입니다.'],
+    ['갯수', '개수', '「개수」가 표준어입니다. (「갯벌」은 그대로)'],
+    ['댓가', '대가', '「대가」가 표준어입니다.'],
+    ['뒷처리', '뒤처리', '거센소리 앞에는 사이시옷을 적지 않습니다.'],
+    ['뒷풀이', '뒤풀이', '거센소리 앞에는 사이시옷을 적지 않습니다.'],
+    ['뒷태', '뒤태', '거센소리 앞에는 사이시옷을 적지 않습니다.'],
+    ['윗층', '위층', '거센소리 앞에는 「윗-」이 아니라 「위-」로 적습니다.'],
+    ['머릿말', '머리말', '「머리말」이 표준어입니다. (「머릿속」은 그대로)'],
+    ['우유빛', '우윳빛', '사이시옷을 넣어 「우윳빛」으로 적습니다.'],
+    ['붙혀', '붙여', '「붙이다」의 활용은 「붙여」입니다.'],
+    ['붙히', '붙이', '「붙이다」가 표준어입니다.'],
+    ['들어나', '드러나', '「드러나다」가 표준어입니다.'],
+    ['들어났', '드러났', '「드러나다」가 표준어입니다.'],
+    ['들어난', '드러난', '「드러나다」가 표준어입니다.'],
+    ['들어날', '드러날', '「드러나다」가 표준어입니다.'],
+    ['들어남', '드러남', '「드러나다」가 표준어입니다.'],
+    ['건들이다', '건드리다', '「건드리다」가 표준어입니다.'],
+    ['건들여', '건드려', '「건드리다」의 활용은 「건드려」입니다.'],
+    ['건들이', '건드리', '「건드리다」가 표준어입니다.'],
+    ['건들고', '건드리고', '「건드리다」가 표준어입니다.'],
+    ['건들면', '건드리면', '「건드리다」가 표준어입니다.'],
+    ['건들지', '건드리지', '「건드리다」가 표준어입니다.'],
+    ['건들었', '건드렸', '「건드리다」의 과거형은 「건드렸다」입니다.'],
+    ['건들였', '건드렸', '「건드리다」의 과거형은 「건드렸다」입니다.'],
+    ['부딧', '부딪', '「부딪히다·부딪치다」가 표준어입니다.'],
+    ['잠궈', '잠가', '「잠그다」의 활용은 「잠가」입니다.'],
+    ['잠궜', '잠갔', '「잠그다」의 과거형은 「잠갔다」입니다.'],
+    ['담궈', '담가', '「담그다」의 활용은 「담가」입니다.'],
+    ['담궜', '담갔', '「담그다」의 과거형은 「담갔다」입니다.'],
+    ['뵈요', '봬요', '「뵈어요」의 준말이라 「봬요」입니다.'],
+    ['뵈어요', '봬요', '「뵈어요」의 준말이라 「봬요」입니다.'],
+    ['뵜', '뵀', '「뵈다」의 과거형은 「뵀다」입니다.'],
+    ['치루다', '치르다', '「치르다」가 표준어입니다.'],
+    ['치루고', '치르고', '「치르다」가 표준어입니다.'],
+    ['치루게', '치르게', '「치르다」가 표준어입니다.'],
+    ['치루면', '치르면', '「치르다」가 표준어입니다.'],
+    ['치루어', '치러', '「치르다」의 활용은 「치러」입니다.'],
+    ['치루었', '치렀', '「치르다」의 과거형은 「치렀다」입니다.'],
+    ['치루는', '치르는', '「치르다」가 표준어입니다.'],
+    ['치룰', '치를', '「치르다」가 표준어입니다.'],
+    ['치루자', '치르자', '「치르다」가 표준어입니다.'],
+    ['치루니', '치르니', '「치르다」가 표준어입니다.'],
+    ['치뤄', '치러', '「치르다」의 활용은 「치러」입니다.'],
+    ['치뤘', '치렀', '「치르다」의 과거형은 「치렀다」입니다.'],
+    ['어쨋', '어쨌', '「어쨌든·어쨌거나」가 표준어입니다.'],
+    ['그치만', '그렇지만', '「그렇지만」이 표준어입니다.'],
+    ['찌게', '찌개', '「찌개」가 표준어입니다.'],
+    ['십시요', '십시오', '「-십시오」가 표준어입니다.'],
+    ['설겆이', '설거지', '「설거지」가 표준어입니다.'],
+    ['떨어트리', '떨어뜨리', '「떨어뜨리다」가 표준어입니다.'],
+    ['떨어트렸', '떨어뜨렸', '「떨어뜨리다」가 표준어입니다.'],
+    ['떨어트려', '떨어뜨려', '「떨어뜨리다」가 표준어입니다.'],
+    ['떨어트림', '떨어뜨림', '「떨어뜨리다」가 표준어입니다.'],
+    ['빠트리', '빠뜨리', '「빠뜨리다」가 표준어입니다.'],
+    ['빠트렸', '빠뜨렸', '「빠뜨리다」가 표준어입니다.'],
+    ['빠트려', '빠뜨려', '「빠뜨리다」가 표준어입니다.'],
+    ['홀몸', '홑몸', '「홑몸」이 표준어입니다.'],
+    ['도데체', '도대체', '「도대체」가 표준어입니다.'],
+    ['마춤법', '맞춤법', '「맞춤법」이 표준어입니다.'],
+    ['메세지', '메시지', '「메시지」가 표준어입니다.'],
+    ['배개', '베개', '「베개」가 표준어입니다.'],
+    ['선듯', '선뜻', '「선뜻」이 표준어입니다.'],
+    ['컨텐츠', '콘텐츠', '「콘텐츠」가 표준어입니다.'],
+    ['괜찬', '괜찮', '「괜찮다」가 표준어입니다.'],
+    ['귀찬', '귀찮', '「귀찮다」가 표준어입니다.'],
+    ['알맞는', '알맞은', '「알맞다」의 활용은 「알맞은」입니다.'],
+    ['걸맞는', '걸맞은', '「걸맞다」의 활용은 「걸맞은」입니다.'],
+    ['깨닫았', '깨달았', '「깨닫다」의 과거형은 「깨달았다」입니다.'],
+    ['업드려', '엎드려', '「엎드리다」가 표준어입니다.'],
+    ['업드렸', '엎드렸', '「엎드리다」가 표준어입니다.'],
+    ['업드리', '엎드리', '「엎드리다」가 표준어입니다.'],
+    ['업드린', '엎드린', '「엎드리다」가 표준어입니다.'],
+    ['삼가하', '삼가', '「삼가다」가 표준어입니다.'],
+    ['비로서', '비로소', '「비로소」가 표준어입니다.'],
+    ['더우기', '더욱이', '「더욱이」가 표준어입니다.'],
+    ['요세', '요새', '「요새」가 표준어입니다.'],
+    ['사겨', '사귀어', '「사귀다」의 활용은 「사귀어」입니다.'],
+    ['사겼', '사귀었', '「사귀다」의 과거형은 「사귀었다」입니다.'],
+    ['바껴', '바뀌어', '「바뀌다」의 활용은 「바뀌어」입니다.'],
+    ['바꼈', '바뀌었', '「바뀌다」의 과거형은 「바뀌었다」입니다.'],
+    ['메꾸', '메우', '「메우다」가 표준어입니다.'],
+    ['메꿔', '메워', '「메우다」가 표준어입니다.'],
+    ['메꿨', '메웠', '「메우다」의 과거형은 「메웠다」입니다.'],
+    ['엇그제', '엊그제', '「엊그제」가 표준어입니다.'],
+    ['어떡게', '어떻게', '「어떻게」가 표준어입니다.'],
+    ['자그만치', '자그마치', '「자그마치」가 표준어입니다.'],
+    ['가르키', '가리키', '손가락으로 짚는 것은 「가리키다」입니다.'],
+    ['가르켜', '가리켜', '손가락으로 짚는 것은 「가리키다」입니다.'],
+    ['가르켰', '가리켰', '손가락으로 짚는 것은 「가리키다」입니다.'],
+    ['가르킨', '가리킨', '손가락으로 짚는 것은 「가리키다」입니다.'],
+    ['가르킵', '가리킵', '손가락으로 짚는 것은 「가리키다」입니다.'],
+    ['일부로', '일부러', '부사는 「일부러」입니다.'],
+    ['애시당초', '애당초', '「애당초」가 표준어입니다.'],
+    ['버젓히', '버젓이', '「버젓이」가 표준어입니다.'],
+    ['적잖히', '적잖이', '「적잖이」가 표준어입니다.'],
+    ['불연듯', '불현듯', '「불현듯」이 표준어입니다.'],
+    ['함부러', '함부로', '「함부로」가 표준어입니다.'],
+    ['해꼬지', '해코지', '「해코지」가 표준어입니다.'],
+    ['하마트면', '하마터면', '「하마터면」이 표준어입니다.'],
+    ['떡볶기', '떡볶이', '「떡볶이」가 표준어입니다.'],
+    ['육월', '유월', '여섯째 달은 「유월」로 적습니다.'],
+    ['십월', '시월', '열째 달은 「시월」로 적습니다.'],
+    ['잇을', '있을', '「있을」의 잘못된 표기입니다.'],
+    ['잇음', '있음', '「있음」의 잘못된 표기입니다.'],
+    ['잇어', '있어', '「있어」의 잘못된 표기입니다.'],
+
+    /* 어떻해·어떡해와 거/예요 */
+    ['어떻해', '어떡해', '「어떻게 해」가 줄어든 말이라 「어떡해」입니다.'],
+    ['이예요', '이에요', '「이에요」가 표준어입니다.'],
+    ['아니예요', '아니에요', '「아니에요」가 표준어입니다.'],
+    ['뭐에요', '뭐예요', '모음 뒤에는 「예요」입니다.'],
+    ['누구에요', '누구예요', '모음 뒤에는 「예요」입니다.'],
+    ['어디에요', '어디예요', '모음 뒤에는 「예요」입니다.'],
+    ['언제에요', '언제예요', '모음 뒤에는 「예요」입니다.'],
+    ['거에요', '거예요', '「거예요」가 표준어입니다.'],
+
+    /* ㄹ께 → ㄹ게 */
+    ['할께', '할게', '약속·의지의 어미는 「-ㄹ게」입니다.'],
+    ['갈께', '갈게', '약속·의지의 어미는 「-ㄹ게」입니다.'],
+    ['올께', '올게', '약속·의지의 어미는 「-ㄹ게」입니다.'],
+    ['볼께', '볼게', '약속·의지의 어미는 「-ㄹ게」입니다.'],
+    ['알께', '알게', '약속·의지의 어미는 「-ㄹ게」입니다.'],
+    ['줄께', '줄게', '약속·의지의 어미는 「-ㄹ게」입니다.'],
+    ['살께', '살게', '약속·의지의 어미는 「-ㄹ게」입니다.'],
+    ['드릴께', '드릴게', '약속·의지의 어미는 「-ㄹ게」입니다.'],
+    ['보낼께', '보낼게', '약속·의지의 어미는 「-ㄹ게」입니다.'],
+    ['먹을께', '먹을게', '약속·의지의 어미는 「-ㄹ게」입니다.'],
+    ['있을께', '있을게', '약속·의지의 어미는 「-ㄹ게」입니다.'],
+    ['없을께', '없을게', '약속·의지의 어미는 「-ㄹ게」입니다.'],
+    ['만날께', '만날게', '약속·의지의 어미는 「-ㄹ게」입니다.'],
+    ['해줄께', '해줄게', '약속·의지의 어미는 「-ㄹ게」입니다.'],
+    ['해드릴께', '해드릴게', '약속·의지의 어미는 「-ㄹ게」입니다.'],
+    ['가질께', '가질게', '약속·의지의 어미는 「-ㄹ게」입니다.'],
+    ['그럴께', '그럴게', '약속·의지의 어미는 「-ㄹ게」입니다.'],
+    ['저럴께', '저럴게', '약속·의지의 어미는 「-ㄹ게」입니다.'],
+
+    /* ㄹ꺼 → ㄹ 거 */
+    ['할꺼', '할 거', '의존명사 「거」는 띄어 씁니다.'],
+    ['갈꺼', '갈 거', '의존명사 「거」는 띄어 씁니다.'],
+    ['올꺼', '올 거', '의존명사 「거」는 띄어 씁니다.'],
+    ['볼꺼', '볼 거', '의존명사 「거」는 띄어 씁니다.'],
+    ['줄꺼', '줄 거', '의존명사 「거」는 띄어 씁니다.'],
+    ['살꺼', '살 거', '의존명사 「거」는 띄어 씁니다.'],
+    ['쉴꺼', '쉴 거', '의존명사 「거」는 띄어 씁니다.'],
+    ['놀꺼', '놀 거', '의존명사 「거」는 띄어 씁니다.'],
+    ['먹을꺼', '먹을 거', '의존명사 「거」는 띄어 씁니다.'],
+    ['있을꺼', '있을 거', '의존명사 「거」는 띄어 씁니다.'],
+    ['없을꺼', '없을 거', '의존명사 「거」는 띄어 씁니다.'],
+    ['될꺼', '될 거', '의존명사 「거」는 띄어 씁니다.'],
+    ['그럴꺼', '그럴 거', '의존명사 「거」는 띄어 씁니다.'],
+    ['이럴꺼', '이럴 거', '의존명사 「거」는 띄어 씁니다.'],
+    ['저럴꺼', '저럴 거', '의존명사 「거」는 띄어 씁니다.'],
+    ['보낼꺼', '보낼 거', '의존명사 「거」는 띄어 씁니다.'],
+    ['받을꺼', '받을 거', '의존명사 「거」는 띄어 씁니다.'],
+    ['만날꺼', '만날 거', '의존명사 「거」는 띄어 씁니다.'],
+    ['일할꺼', '일할 거', '의존명사 「거」는 띄어 씁니다.'],
+    ['공부할꺼', '공부할 거', '의존명사 「거」는 띄어 씁니다.'],
+    ['마실꺼', '마실 거', '의존명사 「거」는 띄어 씁니다.'],
+    ['할꺼에요', '할 거예요', '「할 거예요」가 바른 표기입니다.'],
+    ['할꺼예요', '할 거예요', '「할 거예요」가 바른 표기입니다.'],
+    ['할거에요', '할 거예요', '「할 거예요」가 바른 표기입니다.'],
+    ['갈거에요', '갈 거예요', '「갈 거예요」가 바른 표기입니다.'],
+    ['올거에요', '올 거예요', '「올 거예요」가 바른 표기입니다.'],
+    ['볼거에요', '볼 거예요', '「볼 거예요」가 바른 표기입니다.'],
+    ['줄거에요', '줄 거예요', '「줄 거예요」가 바른 표기입니다.'],
+    ['살거에요', '살 거예요', '「살 거예요」가 바른 표기입니다.'],
+    ['먹을거에요', '먹을 거예요', '「먹을 거예요」가 바른 표기입니다.'],
+    ['있을거에요', '있을 거예요', '「있을 거예요」가 바른 표기입니다.'],
+    ['없을거에요', '없을 거예요', '「없을 거예요」가 바른 표기입니다.'],
+    ['될거에요', '될 거예요', '「될 거예요」가 바른 표기입니다.'],
+    ['그럴거에요', '그럴 거예요', '「그럴 거예요」가 바른 표기입니다.'],
+    ['이럴거에요', '이럴 거예요', '「이럴 거예요」가 바른 표기입니다.'],
+    ['저럴거에요', '저럴 거예요', '「저럴 거예요」가 바른 표기입니다.'],
+    ['보낼거에요', '보낼 거예요', '「보낼 거예요」가 바른 표기입니다.'],
+    ['받을거에요', '받을 거예요', '「받을 거예요」가 바른 표기입니다.'],
+    ['만날거에요', '만날 거예요', '「만날 거예요」가 바른 표기입니다.'],
+    ['할꺼같', '할 거 같', '「할 거 같다」가 바른 표기입니다.'],
+    ['갈꺼같', '갈 거 같', '「갈 거 같다」가 바른 표기입니다.'],
+    ['볼꺼같', '볼 거 같', '「볼 거 같다」가 바른 표기입니다.'],
+    ['먹을꺼같', '먹을 거 같', '「먹을 거 같다」가 바른 표기입니다.'],
+    ['있을꺼같', '있을 거 같', '「있을 거 같다」가 바른 표기입니다.'],
+    ['없을꺼같', '없을 거 같', '「없을 거 같다」가 바른 표기입니다.'],
+    ['될꺼같', '될 거 같', '「될 거 같다」가 바른 표기입니다.'],
+    ['꺼같', '거 같', '「거 같다」가 바른 표기입니다.'],
+    ['이꺼', '이거', '「이거」가 표준어입니다.'],
+    ['그꺼', '그거', '「그거」가 표준어입니다.'],
+    ['저꺼', '저거', '「저거」가 표준어입니다.'],
+    ['내꺼', '내 거', '의존명사 「거」는 띄어 씁니다.'],
+    ['제꺼', '제 거', '의존명사 「거」는 띄어 씁니다.'],
+    ['네꺼', '네 거', '의존명사 「거」는 띄어 씁니다.'],
+    ['니꺼', '네 거', '「네 거」가 바른 표기입니다.'],
+
+    /* ㄹ려 → 려 (하려고·가려고) */
+    ['할려', '하려', '「하려고·하려면」이 바른 표기입니다.'],
+    ['갈려고', '가려고', '「가려고」가 바른 표기입니다.'],
+    ['갈려면', '가려면', '「가려면」이 바른 표기입니다.'],
+    ['갈려는', '가려는', '「가려는」이 바른 표기입니다.'],
+    ['볼려고', '보려고', '「보려고」가 바른 표기입니다.'],
+    ['볼려면', '보려면', '「보려면」이 바른 표기입니다.'],
+    ['볼려는', '보려는', '「보려는」이 바른 표기입니다.'],
+    ['먹을려고', '먹으려고', '「먹으려고」가 바른 표기입니다.'],
+    ['먹을려면', '먹으려면', '「먹으려면」이 바른 표기입니다.'],
+    ['먹을려는', '먹으려는', '「먹으려는」이 바른 표기입니다.'],
+    ['그럴려고', '그러려고', '「그러려고」가 바른 표기입니다.'],
+    ['그럴려면', '그러려면', '「그러려면」이 바른 표기입니다.'],
+    ['그럴려는', '그러려는', '「그러려는」이 바른 표기입니다.'],
+    ['될려고', '되려고', '「되려고」가 바른 표기입니다.'],
+    ['될려면', '되려면', '「되려면」이 바른 표기입니다.'],
+    ['될려는', '되려는', '「되려는」이 바른 표기입니다.'],
+    ['있을려고', '있으려고', '「있으려고」가 바른 표기입니다.'],
+    ['없을려고', '없으려고', '「없으려고」가 바른 표기입니다.'],
+    ['줄려고', '주려고', '「주려고」가 바른 표기입니다.'],
+    ['줄려면', '주려면', '「주려면」이 바른 표기입니다.'],
+    ['읽을려고', '읽으려고', '「읽으려고」가 바른 표기입니다.'],
+    ['보낼려고', '보내려고', '「보내려고」가 바른 표기입니다.'],
+    ['받을려고', '받으려고', '「받으려고」가 바른 표기입니다.'],
+    ['다닐려고', '다니려고', '「다니려고」가 바른 표기입니다.'],
+
+    /* 되/돼 · 안/않 */
+    ['되요', '돼요', '「되어요」의 준말이라 「돼요」입니다.'],
+    ['되서', '돼서', '「되어서」의 준말이라 「돼서」입니다.'],
+    ['돼는', '되는', '「되는」이 바른 표기입니다.'],
+    ['돼고', '되고', '「되고」가 바른 표기입니다.'],
+    ['돼면', '되면', '「되면」이 바른 표기입니다.'],
+    ['돼니', '되니', '「되니」가 바른 표기입니다.'],
+    ['됀', '된', '「된」이 바른 표기입니다.'],
+    ['안되요', '안 돼요', '「안 돼요」가 바른 표기입니다.'],
+    ['안되서', '안 돼서', '「안 돼서」가 바른 표기입니다.'],
+    ['안됩니다', '안 됩니다', '「안 됩니다」가 바른 표기입니다.'],
+    ['안되는', '안 되는', '「안 되는」이 바른 표기입니다.'],
+    ['안되어', '안 되어', '「안 되어」가 바른 표기입니다.'],
+    ['안되고', '안 되고', '「안 되고」가 바른 표기입니다.'],
+    ['안되면', '안 되면', '「안 되면」이 바른 표기입니다.'],
+    ['안되었', '안 되었', '「안 되었」이 바른 표기입니다.'],
+    ['안될', '안 될', '「안 될」이 바른 표기입니다.'],
+    ['안된다', '안 된다', '「안 된다」가 바른 표기입니다.'],
+    ['안된', '안 된', "「안 된」이 바른 표기입니다. (「안된 사람」처럼 '가엾다' 뜻이면 그대로)"],
+    ['안됐', '안 됐', '「안 됐」이 바른 표기입니다.'],
+    ['안됨', '안 됨', '「안 됨」이 바른 표기입니다.'],
+    ['않되', '안 되', '부정은 「안」, 「되지 않다」로 씁니다.'],
+    ['않됐', '안 됐', '부정은 「안」, 「되지 않다」로 씁니다.'],
+    ['않돼', '안 돼', '부정은 「안」, 「되지 않다」로 씁니다.'],
+    ['않하', '안 하', '부정 부사 「안」은 띄어 씁니다. (하지 않다)'],
+    ['않한', '안 한', '부정 부사 「안」은 띄어 씁니다.'],
+    ['안습니다', '않습니다', '「않습니다」가 바른 표기입니다.'],
+    ['안습니까', '않습니까', '「않습니까」가 바른 표기입니다.']
+  ];
+
+  /* ── 2) 기초 띄어쓰기 (정규식 [패턴, 바꿀말, 팁?]) ─────────────────── */
+  var SPACE_RAW = [
+    [/(할|될|볼|갈|올|알|줄|살|쓸|들|열|걸|놀|그럴|이럴|저럴|어떨|좋을|싫을|아플)수(?=있|없)/g, '$1 수 ', '의존명사 「수」는 띄어 씁니다. (할 수 있다)'],
+    [/(할|될|볼|갈|올|알|줄|살|쓸|들|열|걸|놀|그럴|이럴|저럴|어떨|좋을|싫을|아플)수(?=도|는|가|밖에)/g, '$1 수', '의존명사 「수」는 띄어 씁니다. (할 수도 있다)'],
+    [/(먹을|받을|보낼|찾을|읽을|만날|있을|없을|이길|배울|구할|잡을|고를|마실|내릴|올릴|지킬|말할|확인할|검토할|시작할|진행할|도착할|출발할)수(?=있|없)/g, '$1 수 ', '의존명사 「수」는 띄어 씁니다.'],
+    [/(먹을|받을|보낼|찾을|읽을|만날|있을|없을|이길|배울|구할|잡을|고를|마실|내릴|올릴|지킬|말할|확인할|검토할|시작할|진행할|도착할|출발할)수(?=도|는|가|밖에)/g, '$1 수', '의존명사 「수」는 띄어 씁니다.'],
+    [/(하는|한|할|먹는|먹을|먹은|가는|갈|간|오는|온|볼|본|보는|있는|있을|없는|없을|알|아는|그런|이런|저런|어떤|무슨|했던|하던)것같/g, '$1 것 같', '「것 같다」는 띄어 씁니다.'],
+    [/(할|될|볼|갈|올|줄|먹을|있을|없을|그럴|이럴|저럴|만날|보낼|받을)거같/g, '$1 거 같', '「거 같다」는 띄어 씁니다.'],
+    [/거같/g, '거 같', '「거 같다」는 띄어 씁니다.'],
+    [/(할|될|볼|갈|올|알|줄|살|쓸|먹을|가르칠|배울|다룰)줄(?=알|모르)/g, '$1 줄 ', '「할 줄 알다」는 띄어 씁니다.'],
+    [/(할|될|볼|갈|올|알|줄|살|쓸|먹을|가르칠|배울|다룰)줄/g, '$1 줄', '의존명사 「줄」은 띄어 씁니다. (할 줄 알다)'],
+    [/것같/g, '것 같', '「것 같다」는 띄어 씁니다.'],
+    [/(할|될|볼|갈|올|알|줄|살|쓸|먹을|받을|보낼|찾을|읽을|있을|없을|만날|어릴|그럴|이럴|저럴|다를|같을|끝날|시작할|도착할|출발할|퇴근할|등교할)때/g, '$1 때', '의존명사 「때」는 띄어 씁니다.'],
+    [/을때/g, '을 때', '의존명사 「때」는 띄어 씁니다. (먹을 때)'],
+    [/(하는|가는|오는|먹는|보는|쓰는|읽는|일하는|운전하는|준비하는|기다리는|확인하는|작업하는|다운받는|회의하는)중(?=[이다에은는을로,\s.!?]|$)/g, '$1 중', '「-는 중」은 띄어 씁니다.'],
+    [/(하는|가는|오는|먹는|일하는|운전하는|준비하는)도중/g, '$1 도중', '「도중」은 띄어 씁니다.'],
+    [/(하는|먹는|가는|오는|기다리는|일하는|자고있는|없는|있는)동안/g, '$1 동안', '「동안」은 띄어 씁니다.'],
+    [/(할|될|갈|올|볼|먹을|있을|없을|만날|진행할|시작할|끝낼|보낼|받을|제출할|확인할)예정/g, '$1 예정', '「예정」은 띄어 씁니다.'],
+    [/(할|될|갈|올|볼|먹을|있을|만들|세울|바꿀|접을|짤|시작할)계획/g, '$1 계획', '「계획」은 띄어 씁니다.'],
+    [/(할|될|볼|갈|먹을|있을|없을|알|살|쓸|만날|받을|보낼|확인할|검토할|가질)필요/g, '$1 필요', '「필요」는 띄어 씁니다.'],
+    [/(할|될|볼|갈|먹을|있을|없을|쓸|살|알|참을|견딜)만(하|한|큼)/g, '$1 만$2', '「만하다·만큼」은 띄어 씁니다.'],
+    [/(할|될|볼|갈|먹을|있을|없을|했을|왔을|갔을|본|들은|아는|모르는)뿐/g, '$1 뿐', '의존명사 「뿐」은 띄어 씁니다.'],
+    [/뿐만아니라/g, '뿐만 아니라', '「뿐만 아니라」는 띄어 씁니다.'],
+    [/뿐만아닌/g, '뿐만 아닌', '「뿐만 아닌」은 띄어 씁니다.'],
+    [/(할|될|볼|갈|올|줄|먹을|있을|없을|만날)(텐데|테니|테고|테야|테지만)/g, '$1 $2', '의존명사 「터」의 활용은 띄어 씁니다. (할 텐데)'],
+    [/(할|될|볼|갈|올|줄|먹을|있을|없을|그럴|이럴|저럴|만날|보낼|받을|살)거(?=야|예요|다|라|면|니|든|지)/g, '$1 거', '의존명사 「거」는 띄어 씁니다.'],
+    [/(하는|먹는|가는|오는|보는|쓰는|만드는|찾는|사는|주는|기다리는|알고있는|준비하는)거(?=야|예요|다|라|면|니|지|든)/g, '$1 거', '의존명사 「거」는 띄어 씁니다.'],
+    [/(할|될|볼|갈|올|줄|먹을|있을|없을|그럴|이럴|저럴|만날|보낼|받을|살|하는|먹는|가는|오는|보는|쓰는|만드는|찾는)거에요/g, '$1 거예요', '「거예요」로 띄어 씁니다.'],
+    [/(하는|할|한|먹을|먹는|먹은|볼|보는|본|갈|가는|간|올|오는|온|줄|주는|준|있을|있는|없을|없는|될|되는|된|했던|하던|했을|샀던|봤던|갔던|왔던|듣는|들은|알|아는|모르는|만든|만드는|찾은|찾는|고른|남은|지난|보낸|받은|그런|이런|저런|어떤|무슨)것(?=[이가은을이야이지도만\s,.!?]|$)/g, '$1 것', '의존명사 「것」은 띄어 씁니다.'],
+    [/(하는|먹는|가는|오는|보는|쓰는|사는|만드는|찾는|기다리는|준비하는|할수있는|알고있는)게/g, '$1 게', '「것이」가 줄어든 「게」는 띄어 씁니다.'],
+    [/(하는|할|먹는|볼|갈|쓰는|만드는|고치는|찾는)법(?=[이은을도과로\s,.!?]|$)/g, '$1 법', '의존명사 「법」은 띄어 씁니다.'],
+    [/(할|될|먹을|볼|갈|있을|없을|아플|그럴|이럴|저럴)정도/g, '$1 정도', '「정도」는 띄어 씁니다.'],
+    [/(할|될|갈|올|볼|먹을|있을|살)생각/g, '$1 생각', '「생각」은 띄어 씁니다.'],
+    [/(할|될|갈|볼|먹을|있을|없을|그럴|이럴)이유/g, '$1 이유', '「이유」는 띄어 씁니다.'],
+    [/(하는|먹는|가는|오는|보는|쓰는|빠른|느린|큰|작은|많은|적은|높은|낮은|어려운|쉬운|재미있는|좋아하는|잘하는|못하는|그런|이런|저런)편(?=[이은을가])/g, '$1 편', '의존명사 「편」은 띄어 씁니다.'],
+    [/(하고|먹고|보고|알고|가고|오고|쓰고|살고|지내고|생각하고|준비하고|기다리고|일하고|공부하고|운전하고|되고|되어|있고|나가고|들어오고)있(?=[다어었네지을])/g, '$1 있', '보조동사 「있다」는 띄어 씁니다. (하고 있다)'],
+    [/(하고|먹고|보고|가고|오고|알고|듣고|자고|놀고|쉬고|사고|죽고|살고|갖고|입고|타고)싶/g, '$1 싶', '보조형용사 「싶다」는 띄어 씁니다. (하고 싶다)'],
+    [/에대해서/g, '에 대해서', '「에 대해서」는 띄어 씁니다.'],
+    [/에대해/g, '에 대해', '「에 대해」는 띄어 씁니다.'],
+    [/에대한/g, '에 대한', '「에 대한」은 띄어 씁니다.'],
+    [/에대하여/g, '에 대하여', '「에 대하여」는 띄어 씁니다.'],
+    [/에의해/g, '에 의해', '「에 의해」는 띄어 씁니다.'],
+    [/에의한/g, '에 의한', '「에 의한」은 띄어 씁니다.'],
+    [/에따라서/g, '에 따라서', '「에 따라서」는 띄어 씁니다.'],
+    [/에따라/g, '에 따라', '「에 따라」는 띄어 씁니다.'],
+    [/에따른/g, '에 따른', '「에 따른」은 띄어 씁니다.'],
+    [/에비하면/g, '에 비하면', '「에 비하면」은 띄어 씁니다.'],
+    [/에비해/g, '에 비해', '「에 비해」는 띄어 씁니다.'],
+    [/에비한/g, '에 비한', '「에 비한」은 띄어 씁니다.'],
+    [/(을|를)통해/g, '$1 통해', '「을 통해」는 띄어 씁니다.'],
+    [/(을|를)통한/g, '$1 통한', '「을 통한」은 띄어 씁니다.'],
+    [/(을|를)위해/g, '$1 위해', '「을 위해」는 띄어 씁니다.'],
+    [/(을|를)위한/g, '$1 위한', '「을 위한」은 띄어 씁니다.'],
+    [/(으로|로)인해/g, '$1 인해', '「으로 인해」는 띄어 씁니다.'],
+    [/(으로|로)인한/g, '$1 인한', '「으로 인한」은 띄어 씁니다.'],
+    [/에있어서/g, '에 있어서', '「에 있어서」는 띄어 씁니다.'],
+    [/에있어/g, '에 있어', '「에 있어」는 띄어 씁니다.'],
+    [/하기위해/g, '하기 위해', '「하기 위해」는 띄어 씁니다.'],
+    [/하기위한/g, '하기 위한', '「하기 위한」은 띄어 씁니다.'],
+    [/하기때문/g, '하기 때문', '「하기 때문」은 띄어 씁니다.'],
+    [/기때문/g, '기 때문', '「기 때문」은 띄어 씁니다.'],
+    [/더이상/g, '더 이상', '「더 이상」은 띄어 씁니다.'],
+    [/그이상/g, '그 이상', '「그 이상」은 띄어 씁니다.'],
+    [/그이하/g, '그 이하', '「그 이하」는 띄어 씁니다.'],
+    [/좀더/g, '좀 더', '「좀 더」는 띄어 씁니다.'],
+    [/몇개/g, '몇 개', '「몇」 뒤 단위명사는 띄어 씁니다.'],
+    [/몇명/g, '몇 명', '「몇」 뒤 단위명사는 띄어 씁니다.'],
+    [/몇시/g, '몇 시', '「몇」 뒤 단위명사는 띄어 씁니다.'],
+    [/몇월/g, '몇 월', '「몇」 뒤 단위명사는 띄어 씁니다. (몇 월 며칠)'],
+    [/몇년/g, '몇 년', '「몇」 뒤 단위명사는 띄어 씁니다.'],
+    [/몇번/g, '몇 번', '「몇」 뒤 단위명사는 띄어 씁니다.'],
+    [/몇가지/g, '몇 가지', '「몇」 뒤 단위명사는 띄어 씁니다.'],
+    [/몇군데/g, '몇 군데', '「몇」 뒤 단위명사는 띄어 씁니다.'],
+    [/몇대/g, '몇 대', '「몇」 뒤 단위명사는 띄어 씁니다.'],
+    [/몇분/g, '몇 분', '「몇」 뒤 단위명사는 띄어 씁니다.'],
+    [/몇초/g, '몇 초', '「몇」 뒤 단위명사는 띄어 씁니다.'],
+    [/몇천/g, '몇 천', '「몇」 뒤 단위명사는 띄어 씁니다.'],
+    [/몇백/g, '몇 백', '「몇」 뒤 단위명사는 띄어 씁니다.'],
+    [/한개/g, '한 개', '수량을 셀 때는 띄어 씁니다.'],
+    [/두개/g, '두 개', '수량을 셀 때는 띄어 씁니다.'],
+    [/세개/g, '세 개', '수량을 셀 때는 띄어 씁니다.'],
+    [/네개/g, '네 개', '수량을 셀 때는 띄어 씁니다.'],
+    [/다섯개/g, '다섯 개', '수량을 셀 때는 띄어 씁니다.'],
+    [/여섯개/g, '여섯 개', '수량을 셀 때는 띄어 씁니다.'],
+    [/일곱개/g, '일곱 개', '수량을 셀 때는 띄어 씁니다.'],
+    [/여덟개/g, '여덟 개', '수량을 셀 때는 띄어 씁니다.'],
+    [/아홉개/g, '아홉 개', '수량을 셀 때는 띄어 씁니다.'],
+    [/열개/g, '열 개', '수량을 셀 때는 띄어 씁니다.'],
+    [/한명/g, '한 명', '수량을 셀 때는 띄어 씁니다.'],
+    [/두명/g, '두 명', '수량을 셀 때는 띄어 씁니다.'],
+    [/세명/g, '세 명', '수량을 셀 때는 띄어 씁니다.'],
+    [/네명/g, '네 명', '수량을 셀 때는 띄어 씁니다.'],
+    [/한달/g, '한 달', '수량을 셀 때는 띄어 씁니다.'],
+    [/두달/g, '두 달', '수량을 셀 때는 띄어 씁니다.'],
+    [/세달/g, '세 달', '수량을 셀 때는 띄어 씁니다.'],
+    [/몇달/g, '몇 달', '수량을 셀 때는 띄어 씁니다.'],
+    [/한가지/g, '한 가지', '「한 가지」는 띄어 씁니다.'],
+    [/여러가지/g, '여러 가지', '「여러 가지」는 띄어 씁니다.'],
+    [/두번/g, '두 번', '횟수의 「번」은 띄어 씁니다.'],
+    [/세번/g, '세 번', '횟수의 「번」은 띄어 씁니다.'],
+    [/여러번/g, '여러 번', '횟수의 「번」은 띄어 씁니다.'],
+    [/다시한번/g, '다시 한 번', '횟수의 「번」은 띄어 씁니다.'],
+    [/이번주/g, '이번 주', '「이번 주」는 띄어 씁니다.'],
+    [/이번달/g, '이번 달', '「이번 달」은 띄어 씁니다.'],
+    [/다음주/g, '다음 주', '「다음 주」는 띄어 씁니다.'],
+    [/다음달/g, '다음 달', '「다음 달」은 띄어 씁니다.'],
+    [/지난주/g, '지난 주', '「지난 주」는 띄어 씁니다.'],
+    [/지난달/g, '지난 달', '「지난 달」은 띄어 씁니다.'],
+    [/저번주/g, '저번 주', '「저번 주」는 띄어 씁니다.'],
+    [/저번달/g, '저번 달', '「저번 달」은 띄어 씁니다.'],
+    [/오늘아침/g, '오늘 아침', '「오늘 아침」은 띄어 씁니다.'],
+    [/오늘밤/g, '오늘 밤', '「오늘 밤」은 띄어 씁니다.'],
+    [/오늘오전/g, '오늘 오전', '「오늘 오전」은 띄어 씁니다.'],
+    [/오늘오후/g, '오늘 오후', '「오늘 오후」는 띄어 씁니다.'],
+    [/어제아침/g, '어제 아침', '「어제 아침」은 띄어 씁니다.'],
+    [/어제밤/g, '어제 밤', '「어제 밤」은 띄어 씁니다.'],
+    [/어제저녁/g, '어제 저녁', '「어제 저녁」은 띄어 씁니다.'],
+    [/내일아침/g, '내일 아침', '「내일 아침」은 띄어 씁니다.'],
+    [/내일오전/g, '내일 오전', '「내일 오전」은 띄어 씁니다.'],
+    [/내일오후/g, '내일 오후', '「내일 오후」는 띄어 씁니다.'],
+    [/내일저녁/g, '내일 저녁', '「내일 저녁」은 띄어 씁니다.'],
+    [/어쩔수없/g, '어쩔 수 없', '「어쩔 수 없다」는 띄어 씁니다.'],
+    [/어쩔수/g, '어쩔 수', '「어쩔 수 없다」는 띄어 씁니다.'],
+    [/신경써/g, '신경 써', '「신경 써」는 띄어 씁니다.'],
+    [/신경쓰/g, '신경 쓰', '「신경 쓰」는 띄어 씁니다.'],
+    [/신경쓴/g, '신경 쓴', '「신경 쓴」은 띄어 씁니다.'],
+    [/신경쓸/g, '신경 쓸', '「신경 쓸」은 띄어 씁니다.'],
+    [/신경썼/g, '신경 썼', '「신경 썼」는 띄어 씁니다.'],
+    [/안한다/g, '안 한다', '부정 부사 「안」은 띄어 씁니다.'],
+    [/안했다/g, '안 했다', '부정 부사 「안」은 띄어 씁니다.'],
+    [/안하고/g, '안 하고', '부정 부사 「안」은 띄어 씁니다.'],
+    [/안하는/g, '안 하는', '부정 부사 「안」은 띄어 씁니다.'],
+    [/안할/g, '안 할', '부정 부사 「안」은 띄어 씁니다.'],
+    [/안한/g, '안 한', '부정 부사 「안」은 띄어 씁니다.'],
+    [/안해/g, '안 해', '부정 부사 「안」은 띄어 씁니다.'],
+    [/안했/g, '안 했', '부정 부사 「안」은 띄어 씁니다.'],
+    [/(하지|먹지|보지|알지|가지|오지|되지|있지|없지|싶지|같지|아니)않/g, '$1 않', '「-지 않다」는 띄어 씁니다.'],
+    [/(하지|먹지|보지|가지|오지|되지|잡지|알지|잊지|이기지)못(?=[하한할해했])/g, '$1 못', '「-지 못하다」는 띄어 씁니다.'],
+    [/(하지|먹지|보지|가지|오지|울지|잊지|걱정하지|떠나지|만지지)말(?=고|아|어|아요|어요|자|세요|라)/g, '$1 말', '「-지 말다」는 띄어 씁니다.'],
+    [/(퇴실|입실|입주|퇴근|출근|개강|폐강|도착|출발|변경|변동|이용|사용|신청|결제|환불|교환|반품|방문|예약|해지|만료|종료|시작|완료|개시|해제|가입|탈퇴|중지|정지|취소)시(?=[에는도을,\s]|$)/g, '$1 시', '의존명사 「시(時)」는 띄어 씁니다. (퇴실 시)']
+  ];
+
+  /* ── 3) 헷갈리는 문맥 어휘 (자동 치환 금지 · 확인 카드) ──────────── */
+  /* forms: [왼쪽 선택지 형태, 오른쪽 선택지 형태] 짝. detect 로 찾은 말이
+     forms 에 있으면 반대쪽 형태로 바꿔 준다. convertFn 이 있으면 그걸 쓴다. */
+  var CTX_RAW = [
+    {
+      id: 'dareuda', key: '다르다 / 틀리다', opts: ['다르다', '틀리다'],
+      hint: '비교하면 다르다, 정답은 틀리다 — "답이 다르다"(X)',
+      demo: '생각이 사람마다 다르다. 그런데 답이 틀리면 다시 풀어야 한다.',
+      words: [
+        { w: '다르다', use: '서로 같지 않거나 보통과 같지 않을 때', ex: ['생각이 사람마다 다르다.', '형과 성격이 다르다.'] },
+        { w: '틀리다', use: '답·계산·셈이 맞지 않을 때', ex: ['답이 틀렸다.', '계산이 틀려서 다시 했다.'] }
+      ],
+      detect: /틀리(?:다|고|며|면|지|는|지만|지요|습니다|십니까|네요|네|나요|어요|어|었어요|었다|었습니다|었어|었네요|겠어요|겠다|겠습니다|겠어|겠지|죠)|틀려(?:요|서|도|고|야|서요|야지)|틀린(?:데요|데|가요|가|것|거|건|듯|지)|틀릴(?:수도|수|거|때|듯|까요|까|게요)|틀렸(?:습니다|어요|다|어|네요|네|지|을|는데|던데|겠)|틀리게|틀림/g,
+      forms: [
+        ['다르다', '틀리다'], ['다르고', '틀리고'], ['다르며', '틀리며'], ['다르면', '틀리면'],
+        ['다르지', '틀리지'], ['다르지만', '틀리지만'], ['다르지요', '틀리지요'], ['다르네', '틀리네'],
+        ['다르네요', '틀리네요'], ['다르냐', '틀리냐'], ['다르나요', '틀리나요'], ['다르니까', '틀리니까'],
+        ['다르잖아', '틀리잖아'], ['다르잖아요', '틀리잖아요'], ['다릅니다', '틀립니다'], ['다릅니까', '틀립니까'],
+        ['다른', '틀린'], ['다른데', '틀린데'], ['다른데요', '틀린데요'], ['다른가', '틀린가'],
+        ['다른가요', '틀린가요'], ['다른것', '틀린것'], ['다른거', '틀린거'], ['다른건', '틀린건'], ['다른듯', '틀린듯'],
+        ['달라', '틀려'], ['달라요', '틀려요'], ['달라서', '틀려서'], ['달라도', '틀려도'], ['달라서요', '틀려서요'],
+        ['달랐다', '틀렸다'], ['달랐어요', '틀렸어요'], ['달랐습니다', '틀렸습니다'], ['달랐네요', '틀렸네요'],
+        ['달랐어', '틀렸어'], ['달랐을', '틀렸을'], ['다를', '틀릴'], ['다를까', '틀릴까'], ['다를까요', '틀릴까요'],
+        ['다를게요', '틀릴게요'], ['다르게', '틀리게'], ['다름', '틀림']
+      ]
+    },
+    {
+      id: 'gyeoljae', key: '결재 / 결제', opts: ['결재', '결제'], roots: ['결재', '결제'],
+      hint: '도장 찍는 결재, 돈 내는 결제',
+      demo: '카드로 결제한 뒤 팀장님께 결재를 받았다.',
+      words: [
+        { w: '결재', use: '윗사람이 도장을 찍어 허락할 때 (재(裁)=마를 재)', ex: ['팀장님 결재를 받았다.', '결재선을 올렸다.'] },
+        { w: '결제', use: '돈을 치를 때 (제(濟)=건널 제)', ex: ['카드로 결제했다.', '결제 금액을 확인하세요.'] }
+      ],
+      detect: /결재|결제/g
+    },
+    {
+      id: 'garichi', key: '가르치다 / 가리키다', opts: ['가르치다', '가리키다'],
+      hint: '알려 주면 가르치다, 짚으면 가리키다',
+      demo: '학생을 가르치고, 손가락으로 북쪽을 가리킨다.',
+      words: [
+        { w: '가르치다', use: '지식·기술·예절을 알려 줄 때', ex: ['학생들에게 국어를 가르친다.', '길을 가르쳐 주었다.'] },
+        { w: '가리키다', use: '손가락·화살표 등으로 짚을 때', ex: ['북쪽을 가리키고 있다.', '시계가 세 시를 가리킨다.'] }
+      ],
+      detect: /(?:가르치|가리키|가르켜|가리켜|가르킨|가리킨)[가-힣]*/g,
+      forms: [
+        ['가르치다', '가리키다'], ['가르치고', '가리키고'], ['가르치면', '가리키면'], ['가르치는', '가리키는'],
+        ['가르치는지', '가리키는지'], ['가르친', '가리킨'], ['가르칠', '가리킬'], ['가르쳐', '가리켜'],
+        ['가르쳐요', '가리켜요'], ['가르쳐서', '가리켜서'], ['가르쳤다', '가리켰다'], ['가르쳤어요', '가리켰어요'],
+        ['가르치세요', '가리키세요'], ['가르칩니다', '가리킵니다'], ['가르치니', '가리키니'], ['가르치지', '가리키지'],
+        ['가르치려고', '가리키려고'], ['가르치셨다', '가리키셨다'], ['가르치셨어요', '가리키셨어요'],
+        ['가르켜', '가리켜'], ['가르킨', '가리킨'], ['가르키고', '가리키고'], ['가르키는', '가리키는']
+      ]
+    },
+    {
+      id: 'roseo', key: '로서 / 로써', opts: ['로서', '로써'],
+      hint: '자격은 로서, 수단은 로써',
+      demo: '학생으로서 최선을 다했고, 글로써 감사를 전했다.',
+      words: [
+        { w: '로서', use: '자격·신분·입장을 나타낼 때', ex: ['학생으로서 최선을 다했다.', '대표로서 말씀드립니다.'] },
+        { w: '로써', use: '수단·도구·방법을 나타낼 때', ex: ['글로써 감사를 전한다.', '대화로써 문제를 풀었다.'] }
+      ],
+      detect: /으로서|으로써|로서|로써/g,
+      forms: [['으로서', '으로써'], ['로서', '로써']]
+    },
+    {
+      id: 'machida', key: '맞히다 / 맞추다', opts: ['맞히다', '맞추다'],
+      hint: '답은 맞히고, 시계는 맞춘다',
+      demo: '정답을 맞혔고, 이어서 시간을 맞췄다.',
+      words: [
+        { w: '맞히다', use: '문제의 답·예측을 맞게 할 때', ex: ['정답을 맞혔다.', '날씨를 맞히다니 대단하다.'] },
+        { w: '맞추다', use: '기준·짝·시간에 어긋나지 않게 할 때', ex: ['옷을 몸에 맞춘다.', '시간을 맞춰 와라.'] }
+      ],
+      detect: /(?:맞히|맞혀|맞춰|맞추|맞힌|맞춘|맞힐|맞출)[가-힣]*/g,
+      forms: [
+        ['맞히다', '맞추다'], ['맞히고', '맞추고'], ['맞히면', '맞추면'], ['맞히는', '맞추는'], ['맞히지', '맞추지'],
+        ['맞힌', '맞춘'], ['맞힐', '맞출'], ['맞혀', '맞춰'], ['맞혀요', '맞춰요'], ['맞혀서', '맞춰서'],
+        ['맞혔다', '맞췄다'], ['맞혔어요', '맞췄어요'], ['맞히세요', '맞추세요'], ['맞힙니다', '맞춥니다'], ['맞힘', '맞춤']
+      ]
+    },
+    {
+      id: 'buchida', key: '부치다 / 붙이다', opts: ['부치다', '붙이다'],
+      hint: '편지는 부치고, 우표는 붙이고',
+      demo: '편지를 부치고 봉투에 우표를 붙였다.',
+      words: [
+        { w: '부치다', use: '편지·짐을 보내거나 힘에 겨울 때', ex: ['부모님께 편지를 부쳤다.', '힘에 부치는 일이다.'] },
+        { w: '붙이다', use: '떼어 놓은 것을 이어 붙이거나 덧붙일 때', ex: ['봉투에 우표를 붙였다.', '명단에 이름을 붙였다.'] }
+      ],
+      detect: /(?:부치|부쳐|붙이|붙여)[가-힣]*/g,
+      forms: [
+        ['부치다', '붙이다'], ['부치고', '붙이고'], ['부치면', '붙이면'], ['부치는', '붙이는'], ['부치지', '붙이지'],
+        ['부쳐', '붙여'], ['부쳐요', '붙여요'], ['부쳤다', '붙였다'], ['부칠', '붙일'], ['부치세요', '붙이세요'], ['부칩니다', '붙입니다']
+      ]
+    },
+    {
+      id: 'beorida', key: '벌이다 / 벌리다', opts: ['벌이다', '벌리다'],
+      hint: '일은 벌이고, 문은 벌린다',
+      demo: '장사를 새로 벌이고, 가게 문을 활짝 벌렸다.',
+      words: [
+        { w: '벌이다', use: '일을 시작하거나 펼칠 때', ex: ['장사를 새로 벌였다.', '잔치를 벌였다.'] },
+        { w: '벌리다', use: '벌어지게 열거나 사이를 넓힐 때', ex: ['문을 활짝 벌렸다.', '입을 벌리고 웃었다.'] }
+      ],
+      detect: /(?:벌이|벌여|벌였|벌린|벌릴|벌렸|벌려|벌리)[가-힣]*/g,
+      forms: [
+        ['벌이다', '벌리다'], ['벌이고', '벌리고'], ['벌이면', '벌리면'], ['벌이는', '벌리는'], ['벌이지', '벌리지'],
+        ['벌인', '벌린'], ['벌일', '벌릴'], ['벌여', '벌려'], ['벌여요', '벌려요'], ['벌였다', '벌렸다'],
+        ['벌이세요', '벌리세요'], ['벌입니다', '벌립니다'], ['벌이게', '벌리게']
+      ]
+    },
+    {
+      id: 'bandeusi', key: '반드시 / 반듯이', opts: ['반드시', '반듯이'],
+      hint: '꼭이면 반드시, 곧게면 반듯이',
+      demo: '반드시 약속을 지키고, 자세는 반듯이 앉아라.',
+      words: [
+        { w: '반드시', use: '틀림없이 꼭', ex: ['반드시 약속을 지켜라.', '반드시 오세요.'] },
+        { w: '반듯이', use: '비뚤지 않고 곧게', ex: ['반듯이 앉아라.', '상자를 반듯이 놓았다.'] }
+      ],
+      detect: /반드시|반듯이/g, forms: [['반드시', '반듯이']]
+    },
+    {
+      id: 'neullida', key: '늘리다 / 늘이다', opts: ['늘리다', '늘이다'],
+      hint: '숫자는 늘리고, 길이는 늘이고',
+      demo: '매출을 늘리고, 고무줄 길이를 늘였다.',
+      words: [
+        { w: '늘리다', use: '수량·정도·범위를 많게 할 때', ex: ['매출을 늘렸다.', '운동 시간을 늘린다.'] },
+        { w: '늘이다', use: '길이·줄을 길게 할 때', ex: ['고무줄을 늘였다.', '바지 기장을 늘이다.'] }
+      ],
+      detect: /(?:늘리|늘려|늘린|늘릴|늘렸|늘여|늘인|늘일)[가-힣]*/g,
+      forms: [
+        ['늘리다', '늘이다'], ['늘리고', '늘이고'], ['늘리면', '늘이면'], ['늘리는', '늘이는'], ['늘리지', '늘이지'],
+        ['늘린', '늘인'], ['늘릴', '늘일'], ['늘려', '늘여'], ['늘려요', '늘여요'], ['늘렸다', '늘였다'],
+        ['늘렸어요', '늘였어요'], ['늘리세요', '늘이세요'], ['늘립니다', '늘입니다'], ['늘리게', '늘이게']
+      ]
+    },
+    {
+      id: 'jorida', key: '조리다 / 졸이다', opts: ['조리다', '졸이다'],
+      hint: '음식은 조리고, 국물은 졸인다',
+      demo: '고등어를 조리고, 국물을 반으로 졸인다.',
+      words: [
+        { w: '조리다', use: '양념에 졸여 음식을 만들 때', ex: ['고등어를 조린다.', '조림 반찬을 조리다.'] },
+        { w: '졸이다', use: '국물을 바짝 줄이거나 애를 태울 때', ex: ['국물을 반으로 졸인다.', '속을 졸였다.'] }
+      ],
+      detect: /(?:조리다|조리고|조리면|조리는|조리지|조린|조릴|조려|조려요|조렸다|졸이다|졸이고|졸이면|졸이는|졸이지|졸인|졸일|졸여|졸여요|졸였다)/g,
+      forms: [
+        ['조리다', '졸이다'], ['조리고', '졸이고'], ['조리면', '졸이면'], ['조리는', '졸이는'], ['조리지', '졸이지'],
+        ['조린', '졸인'], ['조릴', '졸일'], ['조려', '졸여'], ['조려요', '졸여요'], ['조렸다', '졸였다']
+      ]
+    },
+    {
+      id: 'nata', key: '낳다 / 낫다', opts: ['낳다', '낫다'],
+      hint: '아이는 낳고, 병은 낫고',
+      demo: '아이를 낳았고, 감기도 나았다.',
+      words: [
+        { w: '낳다', use: '아이·알·결실을 내려놓을 때', ex: ['아이를 낳았다.', '좋은 결과를 낳았다.'] },
+        { w: '낫다', use: '병이 좋아지거나 더 좋을 때', ex: ['감기가 나았다.', '이게 저것보다 낫다.'] }
+      ],
+      detect: /낳(?:다|고|으면|아서|아요|았|은|을|지|는)|낫(?:다|고|지|게|습니다|습니다만|네요|네)|나으(?:면|니|려면|러)|나았(?:다|어요|습니다)|나아(?:요|서)/g,
+      forms: [
+        ['낳다', '낫다'], ['낳고', '낫고'], ['낳으면', '나으면'], ['낳아서', '나아서'], ['낳아요', '나아요'],
+        ['낳았', '나았'], ['낳은', '나은'], ['낳을', '나을'], ['낳지', '낫지']
+      ]
+    },
+    {
+      id: 'neomeo', key: '넘어 / 너머', opts: ['넘어', '너머'],
+      hint: '움직이면 넘어, 저쪽이면 너머',
+      demo: '울타리를 넘어갔더니, 산 너머에 마을이 있었다.',
+      words: [
+        { w: '넘어', use: '넘어가는 동작·방향(동사 \'넘다\')', ex: ['울타리를 넘어갔다.', '산을 넘어 왔다.'] },
+        { w: '너머', use: '경계의 저쪽 공간', ex: ['산 너머에 마을이 있다.', '강 너머로 해가 진다.'] }
+      ],
+      detect: /넘어|너머/g, forms: [['넘어', '너머']]
+    },
+    {
+      id: 'damda', key: '담다 / 닮다', opts: ['담다', '닮다'],
+      hint: '그릇엔 담고, 얼굴은 닮고',
+      demo: '접시에 담았고, 아이는 아빠를 닮았다.',
+      words: [
+        { w: '담다', use: '그릇·마음에 넣을 때', ex: ['접시에 담았다.', '마음에 담아 두었다.'] },
+        { w: '닮다', use: '생김새·성격이 같을 때', ex: ['아빠를 닮았다.', '형과 닮은 얼굴.'] }
+      ],
+      detect: /(?:담다|담고|담아|담은|담을|담았|담지|담기|담으면|담아요|닮다|닮고|닮아|닮은|닮을|닮았|닮지|닮기|닮으면|닮아요)/g,
+      forms: [
+        ['담다', '닮다'], ['담고', '닮고'], ['담아', '닮아'], ['담은', '닮은'], ['담을', '닮을'], ['담았', '닮았'],
+        ['담지', '닮지'], ['담기', '닮기'], ['담으면', '닮으면'], ['담아요', '닮아요']
+      ]
+    },
+    {
+      id: 'deun', key: '든 / 던', opts: ['-든', '-던'],
+      hint: '고르면 든, 회상하면 던',
+      demo: '먹든 말든 네 마음이야. 어릴 적 먹던 과자가 생각난다.',
+      words: [
+        { w: '-든', use: '고르거나 상관없음을 나타냄', ex: ['먹든 말든 네 마음이야.', '가든지 말든지.'] },
+        { w: '-던', use: '지나간 일을 떠올림', ex: ['어릴 적 먹던 과자.', '그가 가던 길.'] }
+      ],
+      detect: /(?:먹|가|오|하|보|알|살|줄|볼|있|없|좋|싫|어떻|그렇|이렇|저렇|자|주|받|놀|일하|공부하|생각하|노래하|운동하|마시)(?:든|던)(?!지|가)/g,
+      convertFn: function (tok, side) { return tok.replace(/[든던]$/, side === 'A' ? '든' : '던'); }
+    },
+    {
+      id: 'deunji', key: '-든지 / -던지', opts: ['-든지', '-던지'],
+      hint: '고르면 든지, 놀라면 던지',
+      demo: '먹든지 말든지. 그날은 얼마나 춥던지 눈물이 났다.',
+      words: [
+        { w: '-든지', use: '여러 중 하나를 고름', ex: ['먹든지 말든지.', '누구든지 들어오세요.'] },
+        { w: '-던지', use: '놀라움이나 회상이 강함', ex: ['얼마나 춥던지 눈물이 났다.', '그때가 얼마나 좋았던지.'] }
+      ],
+      detect: /(?:먹|가|오|하|보|알|살|줄|볼|있|없|좋|싫|어떻|그렇|이렇|저렇|자|주|받|놀|일하|공부하|생각하|노래하|운동하|마시)(?:든지|던지)/g,
+      convertFn: function (tok, side) { return tok.replace(/(든|던)지$/, (side === 'A' ? '든' : '던') + '지'); }
+    },
+    {
+      id: 'de', key: '-데 / -대', opts: ['-데', '-대'],
+      hint: '내가 본 건 데, 남이 말한 건 대',
+      demo: '그가 벌써 갔는데. 친구 말로는 내일 간대.',
+      words: [
+        { w: '-데', use: '화자가 직접 본 일을 전할 때', ex: ['그가 벌써 갔는데.', '날씨가 좋던데.'] },
+        { w: '-대', use: '남이 한 말을 전할 때', ex: ['그가 간대.', '맛있대.'] }
+      ],
+      detect: /(?:는데|던데|는대|던대|은데|은대)/g,
+      convertFn: function (tok, side) { return tok.replace(/[데대]$/, side === 'A' ? '데' : '대'); }
+    },
+    {
+      id: 'waenji', key: '왠지 / 웬', opts: ['웬', '왠지'],
+      hint: '왠은 왠지 하나, 나머지는 다 웬',
+      demo: '오늘은 왠지 기분이 좋다. 웬 사람이 이렇게 많지?',
+      words: [
+        { w: '왠지', use: '\'왜인지\'의 준말 하나뿐', ex: ['오늘은 왠지 기분이 좋다.'] },
+        { w: '웬', use: '\'어찌 된\'의 뜻(웬일·웬 사람·웬만)', ex: ['웬 사람이 이렇게 많아?', '웬일이니?'] }
+      ],
+      detect: /왠(?!지)|웬(?!만|일|걸|지)/g,
+      convertFn: function (tok, side) { if (side === 'A') return tok === '왠' ? '웬' : tok; return tok === '웬' ? '왠지' : tok; }
+    },
+    {
+      id: 'doe', key: '되 / 돼', opts: ['되', '돼'],
+      hint: '하로 바꾸면 되, 해로 바꾸면 돼',
+      demo: '그렇게 되면 큰일 난다. 이제 다 됐다.',
+      words: [
+        { w: '되', use: '뒤에 어미가 올 때(\'하\'로 바꿔 보기)', ex: ['그렇게 되면 큰일 난다.', '다시 되돌아갔다.'] },
+        { w: '돼', use: '\'되어\'의 준말, 문장이 끝날 때(\'해\'로 바꿔 보기)', ex: ['이제 다 됐다.', '그렇게 돼서는 안 된다.'] }
+      ],
+      detect: /[가-힣](?:되|돼)(?=[\s.,!?]|$)/g,
+      convertFn: function (tok, side) { return tok.replace(/[되돼]$/, side === 'A' ? '되' : '돼'); }
+    },
+    {
+      id: 'eotteoke', key: '어떻게 / 어떡해', opts: ['어떻게', '어떡해'],
+      hint: '\'어떻게 해\'를 줄이면 어떡해',
+      demo: '이걸 어떻게 고치지? 이제 어떡해!',
+      words: [
+        { w: '어떻게', use: '방법·방식을 물을 때', ex: ['이걸 어떻게 고치지?', '어떻게 지내?'] },
+        { w: '어떡해', use: '\'어떻게 해\'의 준말, 막막할 때', ex: ['이제 어떡해!', '그걸 어떡해.'] }
+      ],
+      detect: /어떻게|어떡해/g, forms: [['어떻게', '어떡해']]
+    },
+    {
+      id: 'anh', key: '안 / 않', opts: ['안', '않'],
+      hint: '안 해 / 하지 않아',
+      demo: '밥을 안 먹었다. 가지 않았다.',
+      words: [
+        { w: '안', use: '부정 부사(뒤에 띄어 쓰기)', ex: ['밥을 안 먹었다.', '안 해도 돼.'] },
+        { w: '않', use: '\'아니하다\'의 줄임(어미와 붙여 쓰기)', ex: ['가지 않았다.', '먹지 않는다.'] }
+      ],
+      detect: /않(?:다|고|지|는|는다|은|을|아|어|았|었|으면|습니다|습니까|네요|네|아요|어요|잖아|잖아요|도록|기|을까|을지)?/g,
+      forms: [
+        ['않다', '안 하다'], ['않고', '안 하고'], ['않는', '안 하는'], ['않은', '안 한'], ['않을', '안 할'],
+        ['않아', '안 해'], ['않아요', '안 해요'], ['않았', '안 했'], ['않지', '안 하지'], ['않으면', '안 하면'],
+        ['않습니다', '안 합니다'], ['않습니까', '안 합니까'], ['않으니까', '안 하니까'], ['않도록', '안 하도록'], ['않기', '안 하기']
+      ]
+    },
+    {
+      id: 'ittaga', key: '이따가 / 있다가', opts: ['이따가', '있다가'],
+      hint: '나중이면 이따가, 머물면 있다가',
+      demo: '이따가 전화할게. 집에 있다가 갈게.',
+      words: [
+        { w: '이따가', use: '조금 뒤에', ex: ['이따가 전화할게.'] },
+        { w: '있다가', use: '머물러 있다가', ex: ['집에 있다가 갈게.', '조금 있다가 만나자.'] }
+      ],
+      detect: /이따가|있다가/g, forms: [['이따가', '있다가']]
+    },
+    {
+      id: 'jakda', key: '작다 / 적다', opts: ['작다', '적다'],
+      hint: '크기는 작고, 수는 적고',
+      demo: '방이 작다. 사람이 적다.',
+      words: [
+        { w: '작다', use: '크기·길이가 짧을 때', ex: ['방이 작다.', '키가 작다.'] },
+        { w: '적다', use: '수·양이 많지 않을 때', ex: ['사람이 적다.', '적은 돈이 아니다.'] }
+      ],
+      detect: /작(?:은|게|고|다|지)\s*(?:수|양|경우|사람|것|편|인원|개수|숫자|듯|모양)/g,
+      convertFn: function (tok, side) { return side === 'A' ? tok : tok.replace(/^작/, '적'); }
+    },
+    {
+      id: 'maeda', key: '매다 / 메다', opts: ['매다', '메다'],
+      hint: '묶으면 매고, 어깨엔 메고',
+      demo: '신발 끈을 맸고, 가방을 멨다.',
+      words: [
+        { w: '매다', use: '끈·넥타이를 묶을 때', ex: ['신발 끈을 맸다.', '넥타이를 맸다.'] },
+        { w: '메다', use: '어깨에 짊어지거나 목구멍이 막힐 때', ex: ['가방을 멨다.', '목이 메었다.'] }
+      ],
+      detect: /(?:매(?:다|고|서|지|어|어요|었|었다|었어요|면|니|는|라|요)|맨(?=[\s.,!?]|$)|맬|맸|메(?:다|고|서|지|어|어요|었|었다|었어요|면|니|는|라|요)|멘(?=[\s.,!?]|$)|멜|멨)/g,
+      forms: [
+        ['매다', '메다'], ['매고', '메고'], ['매서', '메서'], ['매지', '메지'], ['매어', '메어'], ['매어요', '메어요'],
+        ['맸다', '멨다'], ['맨', '멘'], ['맬', '멜'], ['매면', '메면'], ['매는', '메는'], ['매세요', '메세요'], ['맵니다', '멥니다']
+      ]
+    },
+    {
+      id: 'mudda', key: '묻다 / 묻히다 / 뭍', opts: ['묻다·묻히다', '뭍'],
+      hint: '물어보면 묻다, 파묻으면 묻히다, 육지는 뭍',
+      demo: '길을 물었고, 씨앗은 땅에 묻혔다.',
+      words: [
+        { w: '묻다', use: '물어보거나 흙에 넣을 때', ex: ['길을 물었다.', '땅에 묻었다.'] },
+        { w: '묻히다', use: '다른 것이 묻도록 하거나 파묻힐 때', ex: ['땅에 묻혔다.', '옷에 흙이 묻혔다.'] },
+        { w: '뭍', use: '바다가 아닌 육지', ex: ['뭍에서 배를 띄웠다.'] }
+      ],
+      detect: /(?:묻히|묻혀|묻힌|묻힐|묻혔|뭍|묻다|묻고|묻지|묻는|묻었|묻을|묻어보)/g
+    },
+    {
+      id: 'bachida', key: '바치다 / 받치다', opts: ['바치다', '받치다'],
+      hint: '드리면 바치고, 괴면 받친다',
+      demo: '세금을 바쳤고, 우산으로 비를 받쳤다.',
+      words: [
+        { w: '바치다', use: '윗사람께 드리거나 내어놓을 때', ex: ['세금을 바쳤다.', '목숨을 바쳤다.'] },
+        { w: '받치다', use: '아래에서 괴거나 덧대어 받칠 때', ex: ['우산으로 받쳤다.', '받침으로 받치다.'] }
+      ],
+      detect: /(?:바치|바쳐|바친|바칠|바쳤|받치|받쳐|받친|받칠|받쳤)[가-힣]*/g,
+      forms: [
+        ['바치다', '받치다'], ['바치고', '받치고'], ['바치면', '받치면'], ['바치는', '받치는'], ['바치지', '받치지'],
+        ['바친', '받친'], ['바칠', '받칠'], ['바쳐', '받쳐'], ['바쳐요', '받쳐요'], ['바쳤다', '받쳤다'],
+        ['바치세요', '받치세요'], ['바칩니다', '받칩니다']
+      ]
+    },
+    {
+      id: 'bitda', key: '빗다 / 빚다', opts: ['빗다', '빚다'],
+      hint: '머리는 빗고, 술은 빚고',
+      demo: '머리를 빗고, 술을 빚었다.',
+      words: [
+        { w: '빗다', use: '머리·빗으로 빗을 때', ex: ['머리를 빗었다.'] },
+        { w: '빚다', use: '술·반죽·모양을 만들 때', ex: ['술을 빚었다.', '웃음을 빚었다.'] }
+      ],
+      detect: /(?:빗(?:다|어|어요|고|은|을|지|었다|어서)|빚(?:다|어|어요|고|은|을|지|었다|어서|겠|거나))/g,
+      forms: [
+        ['빗다', '빚다'], ['빗어', '빚어'], ['빗어요', '빚어요'], ['빗고', '빚고'], ['빗은', '빚은'], ['빗을', '빚을'],
+        ['빗지', '빚지'], ['빗었다', '빚었다'], ['빗어서', '빚어서']
+      ]
+    },
+    {
+      id: 'ssada', key: '싸다 / 쌓다', opts: ['싸다', '쌓다'],
+      hint: '값은 싸고, 돌은 쌓고',
+      demo: '이게 더 싸다. 벽돌을 쌓았다.',
+      words: [
+        { w: '싸다', use: '값이 저렴하거나 보자기로 감쌀 때', ex: ['이게 더 싸다.', '옷을 싸 두었다.'] },
+        { w: '쌓다', use: '위로 포개어 쌓아 올릴 때', ex: ['벽돌을 쌓았다.', '경력을 쌓았다.'] }
+      ],
+      detect: /(?:싸다|싸고|싸서|싸지|싸요|싸게|쌌다|쌌어요|쌌습니다|쌓다|쌓고|쌓아|쌓아요|쌓은|쌓을|쌓이|쌓여|쌓였|쌓인|쌓일|쌓지|쌓게|쌓아서)/g,
+      forms: [
+        ['싸다', '쌓다'], ['싸고', '쌓고'], ['싸서', '쌓아서'], ['쌌다', '쌓았다'], ['싸요', '쌓아요'], ['싸지', '쌓지'], ['싸게', '쌓게'], ['쌌어요', '쌓았어요']
+      ]
+    },
+    {
+      id: 'sseokida', key: '썩히다 / 삭히다', opts: ['썩히다', '삭히다'],
+      hint: '상하면 썩고, 익히면 삭히고',
+      demo: '과일을 썩혔고, 젓갈을 삭혔다.',
+      words: [
+        { w: '썩히다', use: '상하게 할 때', ex: ['과일을 썩혔다.'] },
+        { w: '삭히다', use: '삭혀서 익힐 때', ex: ['젓갈을 삭혔다.', '오이를 삭히다.'] }
+      ],
+      detect: /(?:썩히|썩혀|썩힌|썩힐|썩혔|삭히|삭혀|삭힌|삭힐|삭혔)[가-힣]*/g,
+      forms: [
+        ['썩히다', '삭히다'], ['썩히고', '삭히고'], ['썩히는', '삭히는'], ['썩히지', '삭히지'], ['썩힌', '삭힌'],
+        ['썩힐', '삭힐'], ['썩혀', '삭혀'], ['썩혀요', '삭혀요'], ['썩혔다', '삭혔다']
+      ]
+    },
+    {
+      id: 'jeorida', key: '저리다 / 절이다', opts: ['저리다', '절이다'],
+      hint: '얼얼하면 저리고, 담그면 절이고',
+      demo: '다리가 저리고, 오이를 절였다.',
+      words: [
+        { w: '저리다', use: '팔다리가 얼얼할 때', ex: ['다리가 저린다.'] },
+        { w: '절이다', use: '소금·식초에 담글 때', ex: ['오이를 절였다.', '절인 배추.'] }
+      ],
+      detect: /(?:저리다|저리고|저리면|저리는|저리지|저린|저릴|저려|저려요|저렸|절이다|절이고|절이면|절이는|절이지|절인|절일|절여|절여요|절였)/g,
+      forms: [
+        ['저리다', '절이다'], ['저리고', '절이고'], ['저리면', '절이면'], ['저리는', '절이는'], ['저리지', '절이지'],
+        ['저린', '절인'], ['저릴', '절일'], ['저려', '절여'], ['저려요', '절여요'], ['저렸다', '절였다']
+      ]
+    },
+    {
+      id: 'chae', key: '채 / 체', opts: ['채', '체'],
+      hint: '그대로면 채, 꾸미면 체',
+      demo: '눈을 감은 채 누워 있었고, 모르는 체했다.',
+      words: [
+        { w: '채', use: '어떤 상태가 계속됨', ex: ['눈을 감은 채 누워 있었다.'] },
+        { w: '체', use: '아닌 척 꾸밈', ex: ['모르는 체했다.', '자는 체했다.'] }
+      ],
+      detect: /[가-힣](?:은|는)(?:채|체)(?=[\s.,!?]|$)/g,
+      convertFn: function (tok, side) { return tok.replace(/[채체]$/, side === 'A' ? '채' : '체'); }
+    },
+    {
+      id: 'pida', key: '피다 / 펴다', opts: ['피다', '펴다'],
+      hint: '꽃은 피고, 우산은 펴고',
+      demo: '꽃이 피었다. 우산을 펴라.',
+      words: [
+        { w: '피다', use: '꽃·불이 활짝 열릴 때', ex: ['꽃이 피었다.', '불이 피었다.'] },
+        { w: '펴다', use: '접힌 것을 펼칠 때', ex: ['우산을 폈다.', '책을 펴라.'] }
+      ],
+      detect: /(?:피다|피고|피는|피면|피지|피어|피워|펴다|펴고|펴는|펴면|펴지|펴서|펴요|펴라|펴진|펼|펴졌)(?![가-힣])/g,
+      forms: [
+        ['피다', '펴다'], ['피고', '펴고'], ['피는', '펴는'], ['피면', '펴면'], ['피지', '펴지'],
+        ['피어', '펴'], ['피워', '펴'], ['펴요', '피어요'], ['펼', '필'], ['펴진', '피진']
+      ]
+    },
+    {
+      id: 'jiyang', key: '지양 / 지향', opts: ['지양', '지향'],
+      hint: '피하면 지양, 나아가면 지향',
+      demo: '과대 포장을 지양하고, 고객 중심을 지향한다.',
+      words: [
+        { w: '지양', use: '피하고 하지 않음', ex: ['과대 포장을 지양한다.'] },
+        { w: '지향', use: '나아가고자 함', ex: ['고객 중심을 지향한다.'] }
+      ],
+      detect: /지양|지향/g, forms: [['지양', '지향']]
+    },
+    {
+      id: 'balsaeng', key: '발생 / 발현', opts: ['발생', '발현'],
+      hint: '일이 생기면 발생, 드러나면 발현',
+      demo: '문제가 발생했고, 증상이 발현되었다.',
+      words: [
+        { w: '발생', use: '일·문제가 생김', ex: ['문제가 발생했다.'] },
+        { w: '발현', use: '속에 있던 것이 드러남', ex: ['증상이 발현되었다.'] }
+      ],
+      detect: /발생|발현/g, forms: [['발생', '발현']]
+    },
+    {
+      id: 'yeonjang', key: '연장 / 연임', opts: ['연장', '연임'],
+      hint: '기간은 연장, 임기는 연임',
+      demo: '계약을 연장했고, 대표는 연임했다.',
+      words: [
+        { w: '연장', use: '기간·도구를 늘임', ex: ['계약을 연장했다.'] },
+        { w: '연임', use: '임기를 이어 맡음', ex: ['대표가 연임했다.'] }
+      ],
+      detect: /연장|연임/g, forms: [['연장', '연임']]
+    },
+    {
+      id: 'suchwi', key: '수취 / 수령', opts: ['수취', '수령'],
+      hint: '거둬들이면 수취, 받으면 수령',
+      demo: '물건을 수령했고, 세금은 수취했다.',
+      words: [
+        { w: '수취', use: '세금·금액을 거둬 들임', ex: ['세금을 수취했다.'] },
+        { w: '수령', use: '물건·돈을 받음', ex: ['물건을 수령했다.'] }
+      ],
+      detect: /수취|수령/g, forms: [['수취', '수령']]
+    },
+    {
+      id: 'ganeum', key: '가늠 / 갈음', opts: ['가늠', '갈음'],
+      hint: '짐작은 가늠, 대신은 갈음',
+      demo: '규모를 가늠했고, 영수증으로 갈음한다.',
+      words: [
+        { w: '가늠', use: '짐작해 헤아림', ex: ['규모를 가늠했다.'] },
+        { w: '갈음', use: '다른 것으로 대신함', ex: ['영수증으로 갈음한다.'] }
+      ],
+      detect: /가늠|갈음/g, forms: [['가늠', '갈음']]
+    },
+    {
+      id: 'iljeol', key: '일절 / 일체', opts: ['일절', '일체'],
+      hint: '부정이면 일절, 전부면 일체',
+      demo: '일절 관여하지 않았고, 일체 비용은 면제다.',
+      words: [
+        { w: '일절', use: '\'전혀·도무지\'(뒤에 부정)', ex: ['일절 관여하지 않았다.'] },
+        { w: '일체', use: '\'모두·온갖\'', ex: ['일체 비용 면제.'] }
+      ],
+      detect: /일절|일체/g, forms: [['일절', '일체']]
+    },
+    {
+      id: 'hanbeon', key: '한번 / 한 번', opts: ['한 번', '한번'],
+      hint: '횟수면 한 번, 시도면 한번',
+      demo: '한 번 더 확인해 주세요. 한번 해 볼게요.',
+      words: [
+        { w: '한 번', use: '횟수·수량', ex: ['한 번 더 확인해 주세요.'] },
+        { w: '한번', use: '시도·기회의 부사', ex: ['한번 해 볼게요.'] }
+      ],
+      detect: /한번|한\s번/g, forms: [['한 번', '한번']]
+    },
+    {
+      id: 'deulleuda', key: '들르다 / 들리다', opts: ['들르다', '들리다'],
+      hint: '방문은 들러, 소리는 들려',
+      demo: '잠깐 들러도 될까요? 노래가 들려요.',
+      words: [
+        { w: '들르다', use: '가는 길에 잠깐 방문', ex: ['잠깐 들러도 될까요?'] },
+        { w: '들리다', use: '소리가 들리거나 남이 듣게 함', ex: ['노래가 들려요.'] }
+      ],
+      detect: /(?:들렀다|들렀어요|들렸다|들렸어요|들립니다|들립니까|들러요|들려요|들러서|들려서|들러야|들려야|들려줘|들려줄|들러볼|들러|들려|들른|들린|들를|들릴|들렀|들렸)/g,
+      forms: [
+        ['들르다', '들리다'], ['들러', '들려'], ['들르고', '들리고'], ['들르면', '들리면'], ['들른', '들린'], ['들를', '들릴'],
+        ['들렀다', '들렸다'], ['들렀어요', '들렸어요'], ['들러요', '들려요'], ['들러서', '들려서'], ['들러야', '들려야'], ['들러볼', '들려볼']
+      ]
+    },
+    {
+      id: 'eomeuro', key: '-(으)므로 / 함으로', opts: ['-(으)므로 (까닭)', '함으로 (수단)'],
+      hint: '까닭은 으므로, 수단은 음으로',
+      demo: '비가 오므로 우산을 쓰고, 노력함으로 이뤘다.',
+      words: [
+        { w: '-(으)므로', use: '까닭·이유', ex: ['비가 오므로 우산을 쓴다.'] },
+        { w: '-음으로', use: '수단·방법', ex: ['노력함으로 이뤘다.'] }
+      ],
+      detect: /함으로|하므로|이므로|으므로|되므로|므로|음으로/g,
+      forms: [['하므로', '함으로'], ['으므로', '음으로'], ['되므로', '됨으로']]
+    },
+    {
+      id: 'ieyo', key: '-이에요 / -예요', opts: ['이에요', '예요'],
+      hint: '받침 있으면 이에요, 없으면 예요',
+      demo: '제 친구예요. 저는 학생이에요.',
+      words: [
+        { w: '-이에요', use: '앞 말에 받침이 있을 때', ex: ['학생이에요.'] },
+        { w: '-예요', use: '앞 말에 받침이 없을 때', ex: ['친구예요.'] }
+      ],
+      detect: /(?:이에요|예요)(?=[\s.,!?]|$)/g,
+      forms: [['이에요', '예요']]
+    },
+    {
+      id: 'ril', key: '-률 / -율', opts: ['-률', '-율'],
+      hint: '받침 있으면 률, 없으면 율',
+      demo: '합격률은 높고, 할인율도 높다.',
+      words: [
+        { w: '-률', use: '앞 글자에 받침이 있을 때', ex: ['합격률', '경쟁률'] },
+        { w: '-율', use: '앞 글자에 받침이 없을 때', ex: ['백분율', '할인율'] }
+      ],
+      detect: /[가-힣](?:률|율)(?=[\s.,!?]|$|로|의|을|이|은|과|에)/g,
+      convertFn: function (tok, side) { return tok.replace(/[률율]$/, side === 'A' ? '률' : '율'); }
+    },
+    {
+      id: 'mot', key: '못 하다 / 못하다', opts: ['못 하다 (할 수 없다)', '못하다 (솜씨가 없다)'],
+      hint: '할 수 없으면 못 하다, 솜씨 없으면 못하다',
+      demo: '오늘은 못 갈 것 같아요. 그는 노래를 못한다.',
+      words: [
+        { w: '못 하다', use: '\'할 수 없다\'(띄어 쓰기)', ex: ['오늘은 못 갈 것 같아요.'] },
+        { w: '못하다', use: '\'솜씨가 없다\'(붙여 쓰기)', ex: ['그는 노래를 못한다.'] }
+      ],
+      detect: /못(?:하다|하고|하면|하는|한|할|했다|한다|해|했|하니|합니다|하)/g,
+      forms: [
+        ['못 하다', '못하다'], ['못 하고', '못하고'], ['못 하면', '못하면'], ['못 하는', '못하는'], ['못 한', '못한'],
+        ['못 할', '못할'], ['못 했다', '못했다'], ['못 한다', '못한다'], ['못 해', '못해'], ['못 했', '못했']
+      ]
+    },
+    {
+      id: 'halge', key: '할 게 / 할게', opts: ['할 게', '할게'],
+      hint: '\'것이\'면 할 게, 약속이면 할게',
+      demo: '집에서 할 게 없다. 내가 할게.',
+      words: [
+        { w: '할 게', use: '\'것이\'가 줄어든 말(할 게 없다)', ex: ['집에서 할 게 없다.'] },
+        { w: '할게', use: '\'-ㄹ게\' 약속·의지', ex: ['내가 할게.'] }
+      ],
+      detect: /할\s?게(?=[요\s.,!?]|$)/g,
+      forms: [['할 게', '할게']]
+    },
+    {
+      id: 'huihan', key: '희한하다 / 희안하다', opts: ['희한하다', '희안하다'],
+      hint: '드물 \'희(稀)\' — 희한하다만 맞음',
+      demo: '정말 희한한 일이다. 희안하다는 잘못된 표기다.',
+      words: [
+        { w: '희한하다', use: '드물고 이상할 때 (희(稀))', ex: ['정말 희한한 일이다.'] },
+        { w: '희안하다', use: '없는 말(잘못된 표기)', ex: ['희안하다 (X) → 희한하다 (O)'] }
+      ],
+      detect: /희한[가-힣]*|희안[가-힣]*/g
+    }
+  ];
+
+  /* ── 컴파일 ─────────────────────────────────────────────────────── */
+  function compileAuto(raw, type) {
+    var pfx = type === 'spell' ? 'S' : 'P';
+    return raw.map(function (r, ri) {
+      if (typeof r[0] === 'string') {
+        return { id: pfx + (ri + 1), type: type, kind: 'str', find: r[0], to: r[1], tip: r[2] || '' };
+      }
+      var rx = r[0];
+      var flags = rx.flags || '';
+      if (flags.indexOf('g') === -1) flags += 'g';
+      var noG = flags.replace(/g/g, '');
+      return {
+        id: pfx + (ri + 1), type: type, kind: 're',
+        src: rx.source, gflags: flags, rx: new RegExp(rx.source, noG),
+        rx1: new RegExp('^(?:' + rx.source + ')$', noG),
+        to: r[1], tip: r[2] || ''
+      };
+    });
+  }
+  var SPELL = compileAuto(SPELL_RAW, 'spell');
+  var SPACE = compileAuto(SPACE_RAW, 'space');
+  var CTX = CTX_RAW.map(function (p) {
+    var flags = (p.detect.flags || '');
+    if (flags.indexOf('g') === -1) flags += 'g';
+    var map = null;
+    if (p.forms) {
+      map = {};
+      for (var i = 0; i < p.forms.length; i++) {
+        var a = p.forms[i][0], b = p.forms[i][1];
+        if (a === b) continue;
+        map[a] = { side: 'A', other: b };
+        map[b] = { side: 'B', other: a };
+      }
+    }
+    return {
+      id: p.id, key: p.key, opts: p.opts, hint: p.hint, demo: p.demo || '', words: p.words || [], ex: p.ex || [],
+      detectSrc: p.detect.source, detectFlags: flags,
+      roots: p.roots || null, formsMap: map, convertFn: p.convertFn || null
+    };
+  });
+
+  function overlaps(list, s, e) {
+    for (var i = 0; i < list.length; i++) {
+      if (s < list[i].end && e > list[i].start) return true;
+    }
+    return false;
+  }
+
+  function expandTo(tpl, m) {
+    return String(tpl).replace(/\$(\d+)/g, function (_, d) {
+      var v = m[+d];
+      return v == null ? '' : v;
+    });
+  }
+
+  function collect(text, rules, type) {
+    var out = [];
+    for (var i = 0; i < rules.length; i++) {
+      var r = rules[i];
+      if (r.kind === 'str') {
+        var idx = text.indexOf(r.find, 0);
+        while (idx !== -1) {
+          out.push({ start: idx, end: idx + r.find.length, repl: r.to, rule: r, type: type });
+          idx = text.indexOf(r.find, idx + r.find.length);
+        }
+      } else {
+        var rx = new RegExp(r.src, r.gflags);
+        var m;
+        while ((m = rx.exec(text)) !== null) {
+          if (!m[0].length) { rx.lastIndex++; continue; }
+          var rep = expandTo(r.to, m);
+          out.push({ start: m.index, end: m.index + m[0].length, repl: rep, rule: r, type: type });
+        }
+      }
+    }
+    return out;
+  }
+
+  function convertToken(pair, token, side) {
+    if (pair.convertFn) return pair.convertFn(token, side);
+    if (pair.formsMap && pair.formsMap[token]) {
+      var info = pair.formsMap[token];
+      return info.side === side ? token : info.other;
+    }
+    if (pair.roots) {
+      var from = side === 'A' ? pair.roots[1] : pair.roots[0];
+      var to = side === 'A' ? pair.roots[0] : pair.roots[1];
+      if (token.indexOf(from) !== -1) return token.split(from).join(to);
+    }
+    return null;
+  }
+
+  /* ── 교정 실행 ───────────────────────────────────────────────────
+     text    : 원문
+     opts    : { disabled: { editKey:true }, ctxChoices: { pairId:'A'|'B' } }
+     반환    : { original, corrected, edits, ctxGroups, stats, pieces }
+  */
+  function correct(text, opts) {
+    opts = opts || {};
+    text = String(text == null ? '' : text);
+    var disabled = opts.disabled || {};
+    var choices = opts.ctxChoices || {};
+
+    /* 1) 자동 교정 후보(맞춤법 + 띄어쓰기) 수집 */
+    var cands = collect(text, SPELL, 'spell').concat(collect(text, SPACE, 'space'));
+    cands.sort(function (a, b) {
+      if (a.start !== b.start) return a.start - b.start;
+      if (a.end !== b.end) return b.end - a.end;         /* 같은 자리면 긴 규칙 우선 */
+      return a.type === 'spell' ? -1 : 1;
+    });
+
+    var edits = [];
+    var occupied = [];
+    for (var i = 0; i < cands.length; i++) {
+      var c = cands[i];
+      if (c.start < (occupied.length ? occupied[occupied.length - 1].end : 0)) continue;
+      /* 앞선 채택 규칙과 겹치는지 (정렬돼 있으므로 마지막 것만 보면 됨) */
+      if (overlaps(occupied, c.start, c.end)) continue;
+      var key = 'a' + edits.length;
+      edits.push({
+        key: key, start: c.start, end: c.end,
+        from: text.slice(c.start, c.end), to: c.repl,
+        type: c.type, ruleId: c.rule.id, tip: c.rule.tip || ('바른 표기: ' + c.repl)
+      });
+      occupied.push({ start: c.start, end: c.end });
+    }
+
+    /* 2) 문맥 어휘 탐지 (자동 교정과 겹치는 곳은 제외) */
+    var ctxGroups = [];
+    var ctxTokens = [];
+    for (var p = 0; p < CTX.length; p++) {
+      var pair = CTX[p];
+      var rx = new RegExp(pair.detectSrc, pair.detectFlags);
+      var m, toks = [];
+      while ((m = rx.exec(text)) !== null) {
+        if (!m[0].length) { rx.lastIndex++; continue; }
+        var s = m.index, e = s + m[0].length;
+        if (overlaps(occupied, s, e)) continue;
+        if (overlaps(ctxTokens, s, e)) continue;
+        toks.push({ token: m[0], start: s, end: e });
+        ctxTokens.push({ start: s, end: e });
+      }
+      if (toks.length) {
+        var choice = choices[pair.id] || null;
+        var convs = [];
+        for (var t = 0; t < toks.length; t++) {
+          var conv = null;
+          if (choice === 'A' || choice === 'B') conv = convertToken(pair, toks[t].token, choice);
+          convs.push({ token: toks[t].token, start: toks[t].start, end: toks[t].end, result: conv });
+        }
+        ctxGroups.push({ pair: pair, tokens: convs, choice: choice });
+        for (var k = 0; k < toks.length; k++) {
+          var ct = toks[k];
+          ct.groupIdx = ctxGroups.length - 1;
+          ct.idx = k;
+          ct.choice = choice;
+        }
+      }
+    }
+
+    /* 3) 교정본 조립 */
+    var active = [];
+    var activeMap = {};
+    for (var a = 0; a < edits.length; a++) {
+      if (disabled[edits[a].key]) continue;
+      active.push({ start: edits[a].start, end: edits[a].end, text: edits[a].to, type: edits[a].type, ref: edits[a] });
+      activeMap[edits[a].key] = true;
+    }
+    var ctxActive = 0, ctxResolved = 0;
+    for (var g = 0; g < ctxGroups.length; g++) {
+      var grp = ctxGroups[g];
+      for (var j = 0; j < grp.tokens.length; j++) {
+        var tk = grp.tokens[j];
+        if (grp.choice && tk.result != null && tk.result !== tk.token) {
+          active.push({ start: tk.start, end: tk.end, text: tk.result, type: 'ctx', ref: null });
+          tk.applied = true;
+          ctxActive++;
+          ctxResolved++;
+        } else if (grp.choice) {
+          ctxResolved++;
+        }
+      }
+    }
+    active.sort(function (x, y) { return x.start - y.start; });
+
+    var out = [], pos = 0;
+    for (var q = 0; q < active.length; q++) {
+      var ed = active[q];
+      if (ed.start < pos) continue;   /* 안전장치 */
+      out.push(text.slice(pos, ed.start));
+      out.push(ed.text);
+      pos = ed.end;
+    }
+    out.push(text.slice(pos));
+    var corrected = out.join('');
+
+    /* 4) 하이라이트 조각 (원문 보기 / 교정본 보기) — DOM textContent 용 안전 조각 */
+    var marks = [];
+    for (var mi = 0; mi < edits.length; mi++) {
+      var em = edits[mi];
+      marks.push({ start: em.start, end: em.end, cls: em.type + (disabled[em.key] ? ' off' : ''), from: em.from, to: disabled[em.key] ? em.from : em.to, kind: 'auto' });
+    }
+    for (var gi = 0; gi < ctxGroups.length; gi++) {
+      var gg = ctxGroups[gi];
+      for (var gi2 = 0; gi2 < gg.tokens.length; gi2++) {
+        var t2 = gg.tokens[gi2];
+        marks.push({
+          start: t2.start, end: t2.end,
+          cls: 'ctx' + (t2.applied ? ' on' : ''),
+          from: t2.token, to: t2.applied ? t2.result : t2.token, kind: 'ctx'
+        });
+      }
+    }
+    marks.sort(function (x, y) { return x.start - y.start; });
+
+    var origPieces = [], curPieces = [], qpos = 0;
+    for (var mp = 0; mp < marks.length; mp++) {
+      var mk = marks[mp];
+      if (mk.start < qpos) continue;
+      if (mk.start > qpos) {
+        origPieces.push({ t: text.slice(qpos, mk.start), k: '' });
+        curPieces.push({ t: text.slice(qpos, mk.start), k: '' });
+      }
+      origPieces.push({ t: text.slice(mk.start, mk.end), k: mk.cls });
+      curPieces.push({ t: mk.to, k: mk.cls });
+      qpos = mk.end;
+    }
+    if (qpos < text.length) {
+      origPieces.push({ t: text.slice(qpos), k: '' });
+      curPieces.push({ t: text.slice(qpos), k: '' });
+    }
+
+    /* 5) 통계 */
+    var enabledCount = 0;
+    for (var e2 = 0; e2 < edits.length; e2++) if (!disabled[edits[e2].key]) enabledCount++;
+    var checkTotal = 0;
+    for (var cg = 0; cg < ctxGroups.length; cg++) checkTotal += ctxGroups[cg].tokens.length;
+
+    return {
+      original: text,
+      corrected: corrected,
+      edits: edits,
+      ctxGroups: ctxGroups,
+      pieces: { orig: origPieces, cur: curPieces },
+      stats: {
+        lenOrig: text.length,
+        lenNoSpaceOrig: text.replace(/\s/g, '').length,
+        lenCorrected: corrected.length,
+        lenNoSpaceCorrected: corrected.replace(/\s/g, '').length,
+        spellCount: edits.filter(function (e) { return e.type === 'spell' && !disabled[e.key]; }).length,
+        spaceCount: edits.filter(function (e) { return e.type === 'space' && !disabled[e.key]; }).length,
+        fixCount: enabledCount,
+        checkTotal: checkTotal,
+        checkOpen: checkTotal - ctxResolved,
+        ctxApplied: ctxActive
+      }
+    };
+  }
+
+  root.KFIX = {
+    correct: correct,
+    rules: { spell: SPELL, space: SPACE, ctx: CTX },
+    counts: { spell: SPELL.length, space: SPACE.length, ctx: CTX.length }
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* =====================================================================
+   우리말 톡톡 교정기 — 화면 조작 (문장 교정 + 헷갈림 사전)
+   window.KF_CONFIG = { mode: 'mini' | 'web' } 를 먼저 정의한다.
+   ===================================================================== */
+(function () {
+  'use strict';
+
+  var CFG = window.KF_CONFIG || { mode: 'mini' };
+  var IS_MINI = CFG.mode === 'mini';
+  var $ = function (id) { return document.getElementById(id); };
+
+  var SAMPLES = {
+    mail: '안녕하세요. 요청하신 견적서를 붙혀넣기 하여 전달드립니다.\n\n일정은 다음주 화요일까지이고, 검토 후 회신 부탁드려요. 금요일 오후 3시에 미팅이 있을꺼 같으니 참석 여부를 알려주세요.\n\n자료가 필요하시면 언제든 연락 주세요. 될수있으면 다시한번 확인 부탁드리며, 안되는 부분이 있으면 말씀 주세요.',
+    chat: '오랫만에 연락했더니 헤깔리네 ㅋㅋ\n나 요즘 왠만하면 집에 있어. 금새 주말이 오더라.\n내일 우리 집에서 찌게 먹을래? 내꺼도 챙겨줘~ 몇일 쉴꺼야?',
+    contract: '임대차 계약 안내문입니다.\n보증금은 계약 당일 결재 하시고, 잔금은 입주일 전날까지 납부하셔야 합니다.\n공과금은 사용한 만큼 부과되며, 퇴실시 원상복구 비용은 임차인 부담입니다.\n계약 내용을 확인하시고, 문의 사항은 언제든 연락 주시기 바랍니다.'
+  };
+
+  var DRAFT_KEY = 'kfs_draft';
+  var THEME_KEY = 'yunhaer-kfix-theme';
+
+  var state = {
+    res: null,
+    text: '',
+    disabled: {},
+    choices: {},
+    dictQuery: '',
+    lastSample: null
+  };
+
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2400);
+  }
+
+  /* ── 저장 (미니앱만 localStorage 에 초안 저장) ─────────────────── */
+  function saveDraft(text) {
+    if (!IS_MINI) return;
+    try { localStorage.setItem(DRAFT_KEY, text); } catch (e) {}
+  }
+  function loadDraft() {
+    if (!IS_MINI) return null;
+    try {
+      var v = localStorage.getItem(DRAFT_KEY);
+      return (typeof v === 'string' && v.length) ? v : null;
+    } catch (e) { return null; }
+  }
+  function removeDraft() {
+    if (!IS_MINI) return;
+    try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+  }
+
+  /* ── 글자 수 ─────────────────────────────────────────────────── */
+  function updateCount() {
+    var v = $('inputText').value;
+    var noSpace = v.replace(/\s/g, '');
+    $('charCount').textContent = '글자 ' + v.length.toLocaleString('ko-KR') + '자 · 공백 제외 ' + noSpace.length.toLocaleString('ko-KR') + '자';
+  }
+
+  /* ── 교정 실행 · 결과 그리기 ─────────────────────────────────── */
+  function run(keepScroll) {
+    var text = $('inputText').value;
+    state.text = text;
+    if (!text.trim()) {
+      state.res = null;
+      renderResult();
+      return;
+    }
+    state.res = KFIX.correct(text, { disabled: state.disabled, ctxChoices: state.choices });
+    renderResult();
+    saveDraft(text);
+    if (!keepScroll) {
+      var box = $('resultArea');
+      if (box && !box.hidden && box.scrollIntoView) {
+        try { box.scrollIntoView({ behavior: 'auto', block: 'nearest' }); } catch (e) {}
+      }
+    }
+  }
+
+  function piecesInto(el, pieces) {
+    el.textContent = '';
+    for (var i = 0; i < pieces.length; i++) {
+      var pc = pieces[i];
+      if (!pc.k) {
+        el.appendChild(document.createTextNode(pc.t));
+      } else {
+        var sp = document.createElement('span');
+        sp.className = 'mk ' + pc.k;
+        sp.textContent = pc.t;
+        el.appendChild(sp);
+      }
+    }
+  }
+
+  function typeLabel(type) {
+    if (type === 'spell') return '맞춤법';
+    if (type === 'space') return '띄어쓰기';
+    if (type === 'ctx') return '문맥';
+    return '';
+  }
+
+  function renderResult() {
+    var res = state.res;
+    var area = $('resultArea');
+    if (!res || !state.text.trim()) {
+      area.hidden = true;
+      $('statBadges').hidden = true;
+      return;
+    }
+    area.hidden = false;
+    $('statBadges').hidden = false;
+
+    var st = res.stats;
+    $('badgeFix').textContent = '고친 곳 ' + st.fixCount + '곳';
+    $('badgeCheck').textContent = '확인 필요 ' + st.checkOpen + '곳';
+    $('badgeCheck').classList.toggle('zero', st.checkOpen === 0);
+    $('badgeLen').textContent = '원문 ' + st.lenOrig + '자 → 교정본 ' + st.lenCorrected + '자';
+
+    piecesInto($('viewOrig'), res.pieces.orig);
+    piecesInto($('viewCur'), res.pieces.cur);
+
+    /* 바뀐 목록 */
+    var list = $('changeList');
+    list.textContent = '';
+    if (!res.edits.length) {
+      var none = document.createElement('p');
+      none.className = 'empty-line';
+      none.textContent = '자동으로 고칠 확실한 맞춤법·띄어쓰기가 없었습니다. 아래 문맥 확인 카드를 살펴보세요.';
+      list.appendChild(none);
+    } else {
+      res.edits.forEach(function (ed) {
+        var off = !!state.disabled[ed.key];
+        var li = document.createElement('div');
+        li.className = 'change-item' + (off ? ' off' : '');
+        var chip = document.createElement('span');
+        chip.className = 'chip-type ' + ed.type;
+        chip.textContent = typeLabel(ed.type);
+        var pair = document.createElement('span');
+        pair.className = 'change-pair';
+        var s1 = document.createElement('span');
+        s1.className = 'from';
+        s1.textContent = ed.from;
+        var arrow = document.createElement('span');
+        arrow.className = 'arrow';
+        arrow.setAttribute('aria-hidden', 'true');
+        arrow.textContent = '→';
+        var s2 = document.createElement('span');
+        s2.className = 'to';
+        s2.textContent = ed.to;
+        pair.appendChild(s1); pair.appendChild(arrow); pair.appendChild(s2);
+        var tip = document.createElement('span');
+        tip.className = 'change-tip';
+        tip.textContent = ed.tip;
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'mini-btn';
+        btn.setAttribute('data-edit', ed.key);
+        btn.setAttribute('aria-pressed', off ? 'true' : 'false');
+        btn.textContent = off ? '다시 적용' : '되돌리기';
+        li.appendChild(chip); li.appendChild(pair); li.appendChild(btn); li.appendChild(tip);
+        list.appendChild(li);
+      });
+    }
+
+    /* 문맥 확인 카드 */
+    var cards = $('ctxCards');
+    cards.textContent = '';
+    $('ctxEmpty').hidden = !!(res.ctxGroups.length);
+    res.ctxGroups.forEach(function (grp) {
+      var p = grp.pair;
+      var card = document.createElement('div');
+      card.className = 'ctx-card' + (grp.choice ? ' resolved' : '');
+      card.setAttribute('data-pair', p.id);
+
+      var head = document.createElement('div');
+      head.className = 'ctx-head';
+      var title = document.createElement('strong');
+      title.className = 'ctx-title';
+      title.textContent = p.key;
+      var stateChip = document.createElement('span');
+      stateChip.className = 'ctx-state';
+      stateChip.textContent = grp.choice === 'A' ? ('「' + p.opts[0] + '」 적용됨')
+        : grp.choice === 'B' ? ('「' + p.opts[1] + '」 적용됨')
+        : grp.choice === 'K' ? '그대로 두기로 함'
+        : '문맥 확인 필요';
+      head.appendChild(title); head.appendChild(stateChip);
+      card.appendChild(head);
+
+      var hint = document.createElement('p');
+      hint.className = 'ctx-hint';
+      hint.textContent = p.hint;
+      card.appendChild(hint);
+
+      var found = document.createElement('p');
+      found.className = 'ctx-found';
+      var toks = grp.tokens.map(function (t) { return '「' + t.token + '」'; }).join(' ');
+      found.textContent = '이 글에서 찾은 말: ' + toks;
+      card.appendChild(found);
+
+      var btns = document.createElement('div');
+      btns.className = 'ctx-btns';
+      [['A', p.opts[0]], ['B', p.opts[1]]].forEach(function (op) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'ctx-opt';
+        b.setAttribute('data-pair', p.id);
+        b.setAttribute('data-choice', op[0]);
+        b.setAttribute('aria-pressed', grp.choice === op[0] ? 'true' : 'false');
+        b.textContent = op[1];
+        btns.appendChild(b);
+      });
+      var kb = document.createElement('button');
+      kb.type = 'button';
+      kb.className = 'ctx-opt keep';
+      kb.setAttribute('data-pair', p.id);
+      kb.setAttribute('data-choice', 'K');
+      kb.setAttribute('aria-pressed', grp.choice === 'K' ? 'true' : 'false');
+      kb.textContent = '그대로';
+      btns.appendChild(kb);
+      card.appendChild(btns);
+
+      cards.appendChild(card);
+    });
+  }
+
+  /* ── 복사 ─────────────────────────────────────────────────────── */
+  function copyText(str) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(str).then(function () { return true; }, function () { return fallbackCopy(str); });
+    }
+    return Promise.resolve(fallbackCopy(str));
+  }
+  function fallbackCopy(str) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = str;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  function buildChangeListText() {
+    var res = state.res;
+    if (!res) return '';
+    var lines = [];
+    var n = 0;
+    res.edits.forEach(function (ed) {
+      if (state.disabled[ed.key]) return;
+      n++;
+      lines.push(n + '. [' + typeLabel(ed.type) + '] ' + ed.from + ' → ' + ed.to + ' — ' + ed.tip);
+    });
+    res.ctxGroups.forEach(function (grp) {
+      if (grp.choice === 'A' || grp.choice === 'B') {
+        grp.tokens.forEach(function (tk) {
+          if (tk.applied && tk.result) {
+            n++;
+            lines.push(n + '. [문맥] ' + tk.token + ' → ' + tk.result + ' — ' + grp.pair.hint);
+          }
+        });
+      }
+    });
+    if (!n) return '';
+    return '우리말 톡톡 교정기 — 바뀐 목록\n' + lines.join('\n');
+  }
+
+  /* ── 탭 ───────────────────────────────────────────────────────── */
+  function showTab(which) {
+    var fix = which === 'fix';
+    $('tabFix').setAttribute('aria-selected', fix ? 'true' : 'false');
+    $('tabDict').setAttribute('aria-selected', fix ? 'false' : 'true');
+    $('tabFix').classList.toggle('active', fix);
+    $('tabDict').classList.toggle('active', !fix);
+    $('panelFix').hidden = !fix;
+    $('panelDict').hidden = fix;
+    if (fix) { try { $('inputText').focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  /* ── 헷갈림 사전 ──────────────────────────────────────────────── */
+  var CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+  var JUNG = 'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ';
+  var JONG = ['', 'ㄱ', 'ㄲ', 'ㄳ', 'ㄴ', 'ㄵ', 'ㄶ', 'ㄷ', 'ㄹ', 'ㄺ', 'ㄻ', 'ㄼ', 'ㄽ', 'ㄾ', 'ㄿ', 'ㅀ', 'ㅁ', 'ㅂ', 'ㅄ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
+
+  function toJamo(str) {
+    var out = '';
+    for (var i = 0; i < str.length; i++) {
+      var c = str.charCodeAt(i);
+      if (c >= 0xAC00 && c <= 0xD7A3) {
+        var code = c - 0xAC00;
+        var cho = Math.floor(code / 588);
+        var jung = Math.floor((code % 588) / 28);
+        var jong = code % 28;
+        out += CHO.charAt(cho) + JUNG.charAt(jung) + JONG[jong];
+      } else {
+        out += str.charAt(i);
+      }
+    }
+    return out;
+  }
+  function toChoseong(str) {
+    var out = '';
+    for (var i = 0; i < str.length; i++) {
+      var c = str.charCodeAt(i);
+      if (c >= 0xAC00 && c <= 0xD7A3) {
+        out += CHO.charAt(Math.floor((c - 0xAC00) / 588));
+      } else if (c >= 0x3131 && c <= 0x314E) {
+        out += str.charAt(i);
+      }
+    }
+    return out;
+  }
+  function norm(s) { return String(s).toLowerCase().replace(/\s+/g, ''); }
+
+  var pairSearchCache = null;
+  function pairHay(p) {
+    var parts = [p.key, p.hint, p.demo];
+    p.words.forEach(function (w) { parts.push(w.w, w.use, w.ex.join(' ')); });
+    return parts.join(' ');
+  }
+  function buildCache() {
+    if (pairSearchCache) return pairSearchCache;
+    pairSearchCache = KFIX.rules.ctx.map(function (p) {
+      var hay = pairHay(p);
+      var keyWords = [];
+      keyWords.push(p.key, p.hint.replace(/ /g, ''));
+      p.words.forEach(function (w) {
+        keyWords.push(w.w);
+      });
+      return {
+        p: p,
+        hayN: norm(hay),
+        hayJ: toJamo(norm(hay)),
+        keyCho: keyWords.map(function (k) { return toChoseong(norm(k)); }).join('|'),
+        wordCho: p.words.map(function (w) { return toChoseong(norm(w.w)); })
+      };
+    });
+    return pairSearchCache;
+  }
+
+  function searchPairs(query) {
+    var q = String(query || '').trim();
+    var items = buildCache();
+    if (!q) return items;
+    var nq = norm(q);
+    var jq = toJamo(nq);
+    var isCho = /^[ㄱ-ㅎ]+$/.test(nq);
+    return items.filter(function (it) {
+      if (it.hayN.indexOf(nq) !== -1) return true;
+      if (it.hayJ.indexOf(jq) !== -1) return true;
+      if (isCho) {
+        if (it.keyCho.indexOf(nq) !== -1) return true;
+        for (var i = 0; i < it.wordCho.length; i++) {
+          if (it.wordCho[i].indexOf(nq) !== -1) return true;
+        }
+      }
+      return false;
+    });
+  }
+
+  function renderDict() {
+    var list = $('dictList');
+    list.textContent = '';
+    var items = searchPairs(state.dictQuery);
+    $('dictCount').textContent = '헷갈리는 말 ' + KFIX.rules.ctx.length + '쌍 중 ' + items.length + '쌍';
+    $('dictEmpty').hidden = items.length > 0;
+    items.forEach(function (it) {
+      var p = it.p;
+      var card = document.createElement('article');
+      card.className = 'dict-card';
+      card.setAttribute('data-pair', p.id);
+
+      var h = document.createElement('h2');
+      h.className = 'dict-key';
+      h.textContent = p.key;
+      card.appendChild(h);
+
+      var grid = document.createElement('div');
+      grid.className = 'cmp-grid' + (p.words.length > 2 ? ' three' : '');
+      p.words.forEach(function (w) {
+        var box = document.createElement('div');
+        box.className = 'cmp-box';
+        var word = document.createElement('div');
+        word.className = 'cmp-word';
+        word.textContent = w.w;
+        var use = document.createElement('p');
+        use.className = 'cmp-use';
+        use.textContent = w.use;
+        var ul = document.createElement('ul');
+        ul.className = 'cmp-ex';
+        w.ex.forEach(function (ex) {
+          var li = document.createElement('li');
+          li.textContent = ex;
+          ul.appendChild(li);
+        });
+        box.appendChild(word); box.appendChild(use); box.appendChild(ul);
+        grid.appendChild(box);
+      });
+      card.appendChild(grid);
+
+      var tip = document.createElement('p');
+      tip.className = 'dict-tip';
+      var tipLabel = document.createElement('strong');
+      tipLabel.textContent = '암기 팁 ';
+      tip.appendChild(tipLabel);
+      var tipTxt = document.createElement('span');
+      tipTxt.textContent = p.hint;
+      tip.appendChild(tipTxt);
+      card.appendChild(tip);
+
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'dict-demo';
+      btn.setAttribute('data-demo', p.id);
+      btn.textContent = '교정기에 예문 넣어 보기';
+      card.appendChild(btn);
+
+      list.appendChild(card);
+    });
+  }
+
+  function setDictQuery(q) {
+    state.dictQuery = q;
+    $('dictSearch').value = q;
+    /* 칩 눌림 표시 */
+    var chips = $('dictChips').querySelectorAll('button');
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].setAttribute('aria-pressed', chips[i].getAttribute('data-q') === q ? 'true' : 'false');
+    }
+    renderDict();
+  }
+
+  function loadDemo(pairId) {
+    var p = null;
+    for (var i = 0; i < KFIX.rules.ctx.length; i++) if (KFIX.rules.ctx[i].id === pairId) p = KFIX.rules.ctx[i];
+    if (!p || !p.demo) return;
+    state.disabled = {};
+    state.choices = {};
+    state.lastSample = null;
+    $('inputText').value = p.demo;
+    updateCount();
+    $('inputText').classList.remove('stale');
+    showTab('fix');
+    run();
+    window.scrollTo(0, 0);
+    toast('「' + p.key + '」 예문을 교정기에 넣었습니다.');
+  }
+
+  /* ── 이벤트 묶기 ──────────────────────────────────────────────── */
+  function bind() {
+    $('tabFix').addEventListener('click', function () { showTab('fix'); });
+    $('tabDict').addEventListener('click', function () { showTab('dict'); renderDict(); });
+
+    var sampleBtns = document.querySelectorAll('[data-sample]');
+    for (var i = 0; i < sampleBtns.length; i++) {
+      sampleBtns[i].addEventListener('click', function () {
+        var key = this.getAttribute('data-sample');
+        state.disabled = {};
+        state.choices = {};
+        state.lastSample = key;
+        $('inputText').value = SAMPLES[key] || '';
+        updateCount();
+        for (var j = 0; j < sampleBtns.length; j++) {
+          sampleBtns[j].setAttribute('aria-pressed', sampleBtns[j].getAttribute('data-sample') === key ? 'true' : 'false');
+        }
+        run();
+        toast('예시 문장을 불러왔습니다. 결과를 확인해 보세요.');
+      });
+    }
+
+    $('inputText').addEventListener('input', function () {
+      updateCount();
+      if (state.res) {
+        $('inputText').classList.add('stale');
+      }
+    });
+
+    $('btnFix').addEventListener('click', function () {
+      if (!$('inputText').value.trim()) { toast('교정할 문장을 먼저 입력해 주세요.'); return; }
+      state.disabled = {};
+      state.choices = {};
+      $('inputText').classList.remove('stale');
+      run();
+      toast('교정 결과를 만들었습니다.');
+    });
+
+    $('btnCopy').addEventListener('click', function () {
+      if (!state.res || !state.text.trim()) { toast('먼저 「교정하기」를 눌러 주세요.'); return; }
+      copyText(state.res.corrected).then(function (ok) {
+        toast(ok ? '교정본을 복사했습니다. 바로 붙여넣어 사용하세요.' : '복사가 되지 않았어요. 교정본을 길게 눌러 직접 복사해 주세요.');
+      });
+    });
+
+    $('btnCopyList').addEventListener('click', function () {
+      if (!state.res || !state.text.trim()) { toast('먼저 「교정하기」를 눌러 주세요.'); return; }
+      var txt = buildChangeListText();
+      if (!txt) { toast('복사할 바뀐 내용이 없습니다.'); return; }
+      copyText(txt).then(function (ok) {
+        toast(ok ? '바뀐 목록을 복사했습니다.' : '복사가 되지 않았어요.');
+      });
+    });
+
+    $('btnReset').addEventListener('click', function () {
+      $('inputText').value = '';
+      state.res = null; state.disabled = {}; state.choices = {}; state.lastSample = null;
+      $('inputText').classList.remove('stale');
+      for (var j = 0; j < sampleBtns.length; j++) sampleBtns[j].setAttribute('aria-pressed', 'false');
+      updateCount();
+      renderResult();
+      removeDraft();
+      toast('입력과 결과를 초기화했습니다.');
+    });
+
+    $('btnApplyAll').addEventListener('click', function () {
+      if (!state.res) return;
+      state.disabled = {};
+      renderAllAfterStateChange();
+      toast('확정 교정을 모두 적용했습니다.');
+    });
+
+    $('btnKeepOrig').addEventListener('click', function () {
+      if (!state.res) return;
+      state.disabled = {};
+      state.choices = {};
+      state.res.edits.forEach(function (ed) { state.disabled[ed.key] = true; });
+      renderAllAfterStateChange();
+      toast('원본을 그대로 두었습니다. 목록에서 항목별로 다시 적용할 수 있어요.');
+    });
+
+    $('changeList').addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t || !t.getAttribute) return;
+      var key = t.getAttribute('data-edit');
+      if (!key) return;
+      if (state.disabled[key]) delete state.disabled[key];
+      else state.disabled[key] = true;
+      renderAllAfterStateChange();
+    });
+
+    $('ctxCards').addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t || !t.getAttribute) return;
+      var pairId = t.getAttribute('data-pair');
+      var choice = t.getAttribute('data-choice');
+      if (!pairId || !choice) return;
+      if (state.choices[pairId] === choice) delete state.choices[pairId];
+      else state.choices[pairId] = choice;
+      renderAllAfterStateChange();
+    });
+
+    $('dictSearch').addEventListener('input', function () {
+      state.dictQuery = this.value;
+      var chips = $('dictChips').querySelectorAll('button');
+      for (var k = 0; k < chips.length; k++) chips[k].setAttribute('aria-pressed', 'false');
+      renderDict();
+    });
+
+    $('dictChips').addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t || !t.getAttribute) return;
+      var q = t.getAttribute('data-q');
+      if (q == null) return;
+      setDictQuery(state.dictQuery === q ? '' : q);
+    });
+
+    $('dictList').addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t || !t.getAttribute) return;
+      var id = t.getAttribute('data-demo');
+      if (!id) return;
+      loadDemo(id);
+    });
+
+    /* 테마 (웹 도구만) */
+    if ($('themeToggle')) {
+      $('themeToggle').addEventListener('click', toggleTheme);
+    }
+  }
+
+  function renderAllAfterStateChange() {
+    var text = $('inputText').value;
+    state.res = KFIX.correct(text, { disabled: state.disabled, ctxChoices: state.choices });
+    renderResult();
+  }
+
+  /* ── 테마 (웹 도구 전용: 라이트/다크 토글) ─────────────────────── */
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    if ($('themeIcon')) $('themeIcon').textContent = theme === 'light' ? '☾' : '☀︎';
+    if ($('themeLabel')) $('themeLabel').textContent = theme === 'light' ? '다크 모드' : '라이트 모드';
+    try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+  }
+  function toggleTheme() {
+    var cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    applyTheme(cur === 'light' ? 'dark' : 'light');
+  }
+  function initTheme() {
+    if (IS_MINI) return; /* 미니앱은 기기의 라이트/다크 설정을 따라간다 */
+    var t = 'dark';
+    try { var s = localStorage.getItem(THEME_KEY); if (s === 'light' || s === 'dark') t = s; } catch (e) {}
+    applyTheme(t);
+  }
+
+  /* ── 시작 ─────────────────────────────────────────────────────── */
+  function init() {
+    initTheme();
+    bind();
+    var draft = loadDraft();
+    if (draft) {
+      $('inputText').value = draft;
+    } else if (IS_MINI) {
+      /* 미니앱 첫 화면: 예시 문장이 미리 들어 있어 바로 눌러 볼 수 있다 */
+      $('inputText').value = SAMPLES.mail;
+    }
+    updateCount();
+    if ($('inputText').value.trim()) {
+      state.text = $('inputText').value;
+      state.res = KFIX.correct(state.text, { disabled: {}, ctxChoices: {} });
+      renderResult();
+    }
+    renderDict();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+
+  /* 테스트용 읽기 전용 헬퍼 */
+  window.__KFUI__ = {
+    state: state,
+    run: run,
+    showTab: showTab,
+    setDictQuery: setDictQuery,
+    searchPairs: searchPairs,
+    loadDemo: loadDemo,
+    applyTheme: applyTheme,
+    SAMPLES: SAMPLES
+  };
+})();
+
+</script>
+</body>
+</html>
