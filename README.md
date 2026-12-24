@@ -12,8 +12,12 @@
 
 | 파일 | 설명 |
 |---|---|
-| `index.html` | 도구 본체 (141,930B, MD5 `198a8e0803ebb704823b245b56d3bc14`). HTML + CSS + Vanilla JS가 한 파일에 있으며 외부 폰트·CDN·이미지·API·분석기를 전혀 불러오지 않음. 파비콘도 `data:` URI |
+| `index.html` | 도구 본체 (142,310B, MD5 `e30b734649b070d4ea66c016d0bc0e8d`). HTML + CSS + Vanilla JS가 한 파일에 있으며 외부 폰트·CDN·이미지·API·분석기를 전혀 불러오지 않음. 파비콘도 `data:` URI |
 | `README.md` | 이 문서 |
+| `robots.txt` | 크롤러 안내 및 사이트맵 경로 지정 (`https://yunhaer.com/korean-fix-studio/sitemap.xml`) |
+| `sitemap.xml` | 사이트맵 2 URL (도구 본문·개인정보처리방침, lastmod 2026-12-24) |
+| `privacy.html` | 개인정보처리방침 (로컬 처리 0바이트·테마 localStorage만 저장·문의 `contact@yunhaer.com`) |
+| `og-image.png` | 소셜 공유 미리보기 이미지 1200×630 (Pillow 제작, `qa-work/korean-fix-studio/make_og.py`) |
 | `../_verify/verify_korean_fix_local.py` | 로컬 Playwright 검증 스크립트 (미니앱 + 웹도구 동시 점검) |
 | `../_verify/verify_korean_fix_ui_result.json` | UI 검증 결과 (`fail: []`, 9회 실행) |
 | `../_verify/verify_korean_fix_accuracy.py` | 교정 정확도·오탐 0 검증 스크립트 (99케이스 + 바른 문장 20 + 문맥 5) |
